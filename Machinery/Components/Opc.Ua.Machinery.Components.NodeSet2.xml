@@ -1,0 +1,2225 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+SPDX-FileCopyrightText: Copyright (c) 2026, OPC Federation AISBL
+SPDX-License-Identifier: MIT
+-->
+<UANodeSet xmlns:ua="http://unifiedautomation.com/Configuration/NodeSet.xsd" xmlns:uax="http://opcfoundation.org/UA/2008/02/Types.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://opcfoundation.org/UA/2011/03/UANodeSet.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:s2="http://opcfoundation.org/UA/DI/Types.xsd" xmlns:s1="http://opcfoundation.org/UA/Machinery/Components/Types.xsd">
+    <NamespaceUris>
+        <Uri>http://opcfoundation.org/UA/Machinery/Components/</Uri>
+        <Uri>http://opcfoundation.org/UA/DI/</Uri>
+    </NamespaceUris>
+    <Models>
+        <Model PublicationDate="2027-02-01T00:00:00Z" ModelVersion="1.0.0" Version="1.00.0" ModelUri="http://opcfoundation.org/UA/Machinery/Components/">
+            <RequiredModel PublicationDate="2025-11-08T00:00:00Z" ModelVersion="1.5.6" Version="1.05.06" ModelUri="http://opcfoundation.org/UA/"/>
+            <RequiredModel PublicationDate="2022-11-03T00:00:00Z" Version="1.04.0" ModelUri="http://opcfoundation.org/UA/DI/"/>
+        </Model>
+    </Models>
+    <Aliases>
+        <Alias Alias="Boolean">i=1</Alias>
+        <Alias Alias="UInt16">i=5</Alias>
+        <Alias Alias="Float">i=10</Alias>
+        <Alias Alias="Double">i=11</Alias>
+        <Alias Alias="String">i=12</Alias>
+        <Alias Alias="DateTime">i=13</Alias>
+        <Alias Alias="LocalizedText">i=21</Alias>
+        <Alias Alias="Number">i=26</Alias>
+        <Alias Alias="HasModellingRule">i=37</Alias>
+        <Alias Alias="HasTypeDefinition">i=40</Alias>
+        <Alias Alias="HasSubtype">i=45</Alias>
+        <Alias Alias="HasProperty">i=46</Alias>
+        <Alias Alias="HasComponent">i=47</Alias>
+        <Alias Alias="IdType">i=256</Alias>
+        <Alias Alias="NumericRange">i=291</Alias>
+        <Alias Alias="UtcTime">i=294</Alias>
+        <Alias Alias="EUInformation">i=887</Alias>
+        <Alias Alias="EnumValueType">i=7594</Alias>
+        <Alias Alias="SemanticVersionString">i=24263</Alias>
+    </Aliases>
+    <Extensions>
+        <Extension>
+            <ua:ModelInfo Hash="yj7glZasLC9k0gN0WflGgw==" Tool="UaModeler" Version="1.9.0"/>
+        </Extension>
+    </Extensions>
+    <UAObjectType BrowseName="1:IMachineryAirFiltrationSystemType" IsAbstract="true" NodeId="ns=1;i=1010">
+        <DisplayName>IMachineryAirFiltrationSystemType</DisplayName>
+        <Category>Machinery Components Air Filtration DischargeSystemActive</Category>
+        <Category>Machinery Components Air Filtration FilterCleaningActive</Category>
+        <Category>Machinery Components Air Filtration FilterTemperature</Category>
+        <Category>Machinery Components Air Filtration Malfunction</Category>
+        <Category>Machinery Components Air Filtration MalfunctionFlags</Category>
+        <Category>Machinery Components Air Filtration PressureLoss</Category>
+        <Documentation>https://reference.opcfoundation.org/specs/OPC-40001-5/13.9</Documentation>
+        <References>
+            <Reference IsForward="false" ReferenceType="HasSubtype">i=17602</Reference>
+            <Reference ReferenceType="HasComponent">ns=1;i=6055</Reference>
+            <Reference ReferenceType="HasComponent">ns=1;i=6054</Reference>
+            <Reference ReferenceType="HasComponent">ns=1;i=6059</Reference>
+            <Reference ReferenceType="HasComponent">ns=1;i=6056</Reference>
+            <Reference ReferenceType="HasComponent">ns=1;i=6057</Reference>
+            <Reference ReferenceType="HasComponent">ns=1;i=6060</Reference>
+        </References>
+    </UAObjectType>
+    <UAVariable AccessLevel="3" DataType="Boolean" BrowseName="1:DischargeSystemActive" NodeId="ns=1;i=6055" ParentNodeId="ns=1;i=1010">
+        <DisplayName>DischargeSystemActive</DisplayName>
+        <Description>Indicates whether the discharge system is currently operating and removing collected filter material from the system. A value of TRUE indicates that the discharging process is running.</Description>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=63</Reference>
+            <Reference ReferenceType="HasModellingRule">i=80</Reference>
+            <Reference IsForward="false" ReferenceType="HasComponent">ns=1;i=1010</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable AccessLevel="3" DataType="Boolean" BrowseName="1:FilterCleaningActive" NodeId="ns=1;i=6054" ParentNodeId="ns=1;i=1010">
+        <DisplayName>FilterCleaningActive</DisplayName>
+        <Description>Indicates whether the filter is currently being cleaned, i.e., whether accumulated filter material is being reduced. A value of TRUE indicates that the cleaning process is running.</Description>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=63</Reference>
+            <Reference ReferenceType="HasModellingRule">i=80</Reference>
+            <Reference IsForward="false" ReferenceType="HasComponent">ns=1;i=1010</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable AccessLevel="3" DataType="Number" BrowseName="1:FilterTemperature" NodeId="ns=1;i=6059" ParentNodeId="ns=1;i=1010">
+        <DisplayName>FilterTemperature</DisplayName>
+        <Description>Represents the current temperature of the filter.</Description>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=15318</Reference>
+            <Reference ReferenceType="HasModellingRule">i=80</Reference>
+            <Reference IsForward="false" ReferenceType="HasComponent">ns=1;i=1010</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6118</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable DataType="EUInformation" BrowseName="EngineeringUnits" NodeId="ns=1;i=6118" ParentNodeId="ns=1;i=6059">
+        <DisplayName>EngineeringUnits</DisplayName>
+        <References>
+            <Reference ReferenceType="HasModellingRule">i=78</Reference>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=6059</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable AccessLevel="3" DataType="Boolean" BrowseName="1:Malfunction" NodeId="ns=1;i=6056" ParentNodeId="ns=1;i=1010">
+        <DisplayName>Malfunction</DisplayName>
+        <Description>Indicates that the air filtration system is currently in a malfunction state. A malfunction does not necessarily imply that the air filtration system has stopped operating; the operational state is reflected by the MachineryItemState. A malfunction indicates that the air filtration system is operating outside its required boundaries. If provided, the MalfunctionFlags Variable may supply detailed information about the malfunction.</Description>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=63</Reference>
+            <Reference ReferenceType="HasModellingRule">i=80</Reference>
+            <Reference IsForward="false" ReferenceType="HasComponent">ns=1;i=1010</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable AccessLevel="3" DataType="UInt16" BrowseName="1:MalfunctionFlags" NodeId="ns=1;i=6057" ParentNodeId="ns=1;i=1010">
+        <DisplayName>MalfunctionFlags</DisplayName>
+        <Description>Provides detailed information about malfunctions of the air filtration system.</Description>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=11487</Reference>
+            <Reference ReferenceType="HasModellingRule">i=80</Reference>
+            <Reference IsForward="false" ReferenceType="HasComponent">ns=1;i=1010</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6058</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable DataType="LocalizedText" ArrayDimensions="0" ValueRank="1" BrowseName="OptionSetValues" NodeId="ns=1;i=6058" ParentNodeId="ns=1;i=6057">
+        <DisplayName>OptionSetValues</DisplayName>
+        <References>
+            <Reference ReferenceType="HasModellingRule">i=78</Reference>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=6057</Reference>
+        </References>
+        <Value>
+            <uax:ListOfLocalizedText>
+                <uax:LocalizedText>
+                    <uax:Text>FlowRateNotOK</uax:Text>
+                </uax:LocalizedText>
+                <uax:LocalizedText>
+                    <uax:Text>PressureLossNotOK</uax:Text>
+                </uax:LocalizedText>
+                <uax:LocalizedText>
+                    <uax:Text>GasQualityNotOK</uax:Text>
+                </uax:LocalizedText>
+            </uax:ListOfLocalizedText>
+        </Value>
+    </UAVariable>
+    <UAVariable AccessLevel="3" DataType="Number" BrowseName="1:PressureLoss" NodeId="ns=1;i=6060" ParentNodeId="ns=1;i=1010">
+        <DisplayName>PressureLoss</DisplayName>
+        <Description>Represents the differential pressure between the intake and the outlet of the air filtration system.</Description>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=15318</Reference>
+            <Reference ReferenceType="HasModellingRule">i=80</Reference>
+            <Reference IsForward="false" ReferenceType="HasComponent">ns=1;i=1010</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6119</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable DataType="EUInformation" BrowseName="EngineeringUnits" NodeId="ns=1;i=6119" ParentNodeId="ns=1;i=6060">
+        <DisplayName>EngineeringUnits</DisplayName>
+        <References>
+            <Reference ReferenceType="HasModellingRule">i=78</Reference>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=6060</Reference>
+        </References>
+    </UAVariable>
+    <UAObjectType BrowseName="1:IMachineryAirFlowType" IsAbstract="true" NodeId="ns=1;i=1005">
+        <DisplayName>IMachineryAirFlowType</DisplayName>
+        <Category>Machinery Components Air Filtration GasQuality</Category>
+        <Category>Machinery Components Air Filtration Humidity</Category>
+        <Category>Machinery Components Air Filtration Pressure</Category>
+        <Category>Machinery Components Air Filtration Temperature</Category>
+        <Category>Machinery Components Air Filtration VolumeFlowRate</Category>
+        <Documentation>https://reference.opcfoundation.org/specs/OPC-40001-5/13.8</Documentation>
+        <References>
+            <Reference IsForward="false" ReferenceType="HasSubtype">i=17602</Reference>
+            <Reference ReferenceType="HasComponent">ns=1;i=6051</Reference>
+            <Reference ReferenceType="HasComponent">ns=1;i=6053</Reference>
+            <Reference ReferenceType="HasComponent">ns=1;i=6050</Reference>
+            <Reference ReferenceType="HasComponent">ns=1;i=6052</Reference>
+            <Reference ReferenceType="HasComponent">ns=1;i=6049</Reference>
+        </References>
+    </UAObjectType>
+    <UAVariable AccessLevel="3" DataType="Number" BrowseName="1:GasQuality" NodeId="ns=1;i=6051" ParentNodeId="ns=1;i=1005">
+        <DisplayName>GasQuality</DisplayName>
+        <Description>Indicates the gas quality, for example the concentration of specified gas components expressed in ppm.</Description>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=15318</Reference>
+            <Reference ReferenceType="HasModellingRule">i=80</Reference>
+            <Reference IsForward="false" ReferenceType="HasComponent">ns=1;i=1005</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6113</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable DataType="EUInformation" BrowseName="EngineeringUnits" NodeId="ns=1;i=6113" ParentNodeId="ns=1;i=6051">
+        <DisplayName>EngineeringUnits</DisplayName>
+        <References>
+            <Reference ReferenceType="HasModellingRule">i=78</Reference>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=6051</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable AccessLevel="3" DataType="Number" BrowseName="1:Humidity" NodeId="ns=1;i=6053" ParentNodeId="ns=1;i=1005">
+        <DisplayName>Humidity</DisplayName>
+        <Description>Indicates the current humidity if the air flow.</Description>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=15318</Reference>
+            <Reference ReferenceType="HasModellingRule">i=80</Reference>
+            <Reference IsForward="false" ReferenceType="HasComponent">ns=1;i=1005</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6114</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable DataType="EUInformation" BrowseName="EngineeringUnits" NodeId="ns=1;i=6114" ParentNodeId="ns=1;i=6053">
+        <DisplayName>EngineeringUnits</DisplayName>
+        <References>
+            <Reference ReferenceType="HasModellingRule">i=78</Reference>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=6053</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable AccessLevel="3" DataType="Number" BrowseName="1:Pressure" NodeId="ns=1;i=6050" ParentNodeId="ns=1;i=1005">
+        <DisplayName>Pressure</DisplayName>
+        <Description>Indicates the current air pressure relative to ambient (environmental) pressure.</Description>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=15318</Reference>
+            <Reference ReferenceType="HasModellingRule">i=80</Reference>
+            <Reference IsForward="false" ReferenceType="HasComponent">ns=1;i=1005</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6115</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable DataType="EUInformation" BrowseName="EngineeringUnits" NodeId="ns=1;i=6115" ParentNodeId="ns=1;i=6050">
+        <DisplayName>EngineeringUnits</DisplayName>
+        <References>
+            <Reference ReferenceType="HasModellingRule">i=78</Reference>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=6050</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable AccessLevel="3" DataType="Number" BrowseName="1:Temperature" NodeId="ns=1;i=6052" ParentNodeId="ns=1;i=1005">
+        <DisplayName>Temperature</DisplayName>
+        <Description>Indicates the current temperature of the air flow.</Description>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=15318</Reference>
+            <Reference ReferenceType="HasModellingRule">i=80</Reference>
+            <Reference IsForward="false" ReferenceType="HasComponent">ns=1;i=1005</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6116</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable DataType="EUInformation" BrowseName="EngineeringUnits" NodeId="ns=1;i=6116" ParentNodeId="ns=1;i=6052">
+        <DisplayName>EngineeringUnits</DisplayName>
+        <References>
+            <Reference ReferenceType="HasModellingRule">i=78</Reference>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=6052</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable AccessLevel="3" DataType="Number" BrowseName="1:VolumeFlowRate" NodeId="ns=1;i=6049" ParentNodeId="ns=1;i=1005">
+        <DisplayName>VolumeFlowRate</DisplayName>
+        <Description>Indicates the current volumetric flow rate of the air flow.</Description>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=15318</Reference>
+            <Reference ReferenceType="HasModellingRule">i=80</Reference>
+            <Reference IsForward="false" ReferenceType="HasComponent">ns=1;i=1005</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6117</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable DataType="EUInformation" BrowseName="EngineeringUnits" NodeId="ns=1;i=6117" ParentNodeId="ns=1;i=6049">
+        <DisplayName>EngineeringUnits</DisplayName>
+        <References>
+            <Reference ReferenceType="HasModellingRule">i=78</Reference>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=6049</Reference>
+        </References>
+    </UAVariable>
+    <UAObjectType BrowseName="1:IMachineryConveyorCapabilitiesType" IsAbstract="true" NodeId="ns=1;i=1014">
+        <DisplayName>IMachineryConveyorCapabilitiesType</DisplayName>
+        <Category>Machinery Components Conveyor Length</Category>
+        <Category>Machinery Components Conveyor MaxLoad</Category>
+        <Category>Machinery Components Conveyor MaxSpeed</Category>
+        <Category>Machinery Components Conveyor MaxTemperature</Category>
+        <Category>Machinery Components Conveyor Width</Category>
+        <Documentation>https://reference.opcfoundation.org/specs/OPC-40001-5/13.6</Documentation>
+        <References>
+            <Reference IsForward="false" ReferenceType="HasSubtype">i=17602</Reference>
+            <Reference ReferenceType="HasComponent">ns=1;i=6026</Reference>
+            <Reference ReferenceType="HasComponent">ns=1;i=6023</Reference>
+            <Reference ReferenceType="HasComponent">ns=1;i=6024</Reference>
+            <Reference ReferenceType="HasComponent">ns=1;i=6025</Reference>
+            <Reference ReferenceType="HasComponent">ns=1;i=6027</Reference>
+        </References>
+    </UAObjectType>
+    <UAVariable AccessLevel="3" DataType="Number" BrowseName="1:Length" NodeId="ns=1;i=6026" ParentNodeId="ns=1;i=1014">
+        <DisplayName>Length</DisplayName>
+        <Description>Indicates the length of the conveyor, i.e., the distance material can be transported on the conveyor.</Description>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=15318</Reference>
+            <Reference ReferenceType="HasModellingRule">i=80</Reference>
+            <Reference IsForward="false" ReferenceType="HasComponent">ns=1;i=1014</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6094</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable DataType="EUInformation" BrowseName="EngineeringUnits" NodeId="ns=1;i=6094" ParentNodeId="ns=1;i=6026">
+        <DisplayName>EngineeringUnits</DisplayName>
+        <References>
+            <Reference ReferenceType="HasModellingRule">i=78</Reference>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=6026</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable AccessLevel="3" DataType="Number" BrowseName="1:MaxLoad" NodeId="ns=1;i=6023" ParentNodeId="ns=1;i=1014">
+        <DisplayName>MaxLoad</DisplayName>
+        <Description>Indicates the maximum load the conveyor supports.</Description>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=15318</Reference>
+            <Reference ReferenceType="HasModellingRule">i=80</Reference>
+            <Reference IsForward="false" ReferenceType="HasComponent">ns=1;i=1014</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6095</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable DataType="EUInformation" BrowseName="EngineeringUnits" NodeId="ns=1;i=6095" ParentNodeId="ns=1;i=6023">
+        <DisplayName>EngineeringUnits</DisplayName>
+        <References>
+            <Reference ReferenceType="HasModellingRule">i=78</Reference>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=6023</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable AccessLevel="3" DataType="Number" BrowseName="1:MaxSpeed" NodeId="ns=1;i=6024" ParentNodeId="ns=1;i=1014">
+        <DisplayName>MaxSpeed</DisplayName>
+        <Description>Indicates the maximum conveyor speed the conveyor supports.</Description>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=15318</Reference>
+            <Reference ReferenceType="HasModellingRule">i=80</Reference>
+            <Reference IsForward="false" ReferenceType="HasComponent">ns=1;i=1014</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6096</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable DataType="EUInformation" BrowseName="EngineeringUnits" NodeId="ns=1;i=6096" ParentNodeId="ns=1;i=6024">
+        <DisplayName>EngineeringUnits</DisplayName>
+        <References>
+            <Reference ReferenceType="HasModellingRule">i=78</Reference>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=6024</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable AccessLevel="3" DataType="Number" BrowseName="1:MaxTemperature" NodeId="ns=1;i=6025" ParentNodeId="ns=1;i=1014">
+        <DisplayName>MaxTemperature</DisplayName>
+        <Description>Indicates the maximum environment temperature the conveyor should be used in.</Description>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=15318</Reference>
+            <Reference ReferenceType="HasModellingRule">i=80</Reference>
+            <Reference IsForward="false" ReferenceType="HasComponent">ns=1;i=1014</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6097</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable DataType="EUInformation" BrowseName="EngineeringUnits" NodeId="ns=1;i=6097" ParentNodeId="ns=1;i=6025">
+        <DisplayName>EngineeringUnits</DisplayName>
+        <References>
+            <Reference ReferenceType="HasModellingRule">i=78</Reference>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=6025</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable AccessLevel="3" DataType="Number" BrowseName="1:Width" NodeId="ns=1;i=6027" ParentNodeId="ns=1;i=1014">
+        <DisplayName>Width</DisplayName>
+        <Description>Indicates the width of the conveyor and thereby the maximum width of material transported on the conveyor.</Description>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=15318</Reference>
+            <Reference ReferenceType="HasModellingRule">i=80</Reference>
+            <Reference IsForward="false" ReferenceType="HasComponent">ns=1;i=1014</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6098</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable DataType="EUInformation" BrowseName="EngineeringUnits" NodeId="ns=1;i=6098" ParentNodeId="ns=1;i=6027">
+        <DisplayName>EngineeringUnits</DisplayName>
+        <References>
+            <Reference ReferenceType="HasModellingRule">i=78</Reference>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=6027</Reference>
+        </References>
+    </UAVariable>
+    <UAObjectType BrowseName="1:IMachineryConveyorOperationType" IsAbstract="true" NodeId="ns=1;i=1008">
+        <DisplayName>IMachineryConveyorOperationType</DisplayName>
+        <Category>Machinery Components Conveyor ConveyingSpeed</Category>
+        <Category>Machinery Components Conveyor Direction</Category>
+        <Category>Machinery Components Conveyor IsPresent</Category>
+        <Category>Machinery Components Conveyor IsRunning</Category>
+        <Documentation>https://reference.opcfoundation.org/specs/OPC-40001-5/13.4</Documentation>
+        <References>
+            <Reference IsForward="false" ReferenceType="HasSubtype">i=17602</Reference>
+            <Reference ReferenceType="HasComponent">ns=1;i=6015</Reference>
+            <Reference ReferenceType="HasComponent">ns=1;i=6017</Reference>
+            <Reference ReferenceType="HasComponent">ns=1;i=6016</Reference>
+            <Reference ReferenceType="HasComponent">ns=1;i=6014</Reference>
+        </References>
+    </UAObjectType>
+    <UAVariable AccessLevel="3" DataType="Number" BrowseName="1:ConveyingSpeed" NodeId="ns=1;i=6015" ParentNodeId="ns=1;i=1008">
+        <DisplayName>ConveyingSpeed</DisplayName>
+        <Description>Indicates the current speed of the conveyor.</Description>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=15318</Reference>
+            <Reference ReferenceType="HasModellingRule">i=80</Reference>
+            <Reference IsForward="false" ReferenceType="HasComponent">ns=1;i=1008</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6090</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable DataType="EUInformation" BrowseName="EngineeringUnits" NodeId="ns=1;i=6090" ParentNodeId="ns=1;i=6015">
+        <DisplayName>EngineeringUnits</DisplayName>
+        <References>
+            <Reference ReferenceType="HasModellingRule">i=78</Reference>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=6015</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable AccessLevel="3" DataType="UInt16" BrowseName="1:Direction" NodeId="ns=1;i=6017" ParentNodeId="ns=1;i=1008">
+        <DisplayName>Direction</DisplayName>
+        <Description>Indicates the direction the conveyor is moving.</Description>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=11238</Reference>
+            <Reference ReferenceType="HasModellingRule">i=80</Reference>
+            <Reference IsForward="false" ReferenceType="HasComponent">ns=1;i=1008</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6018</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6019</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable DataType="EnumValueType" ArrayDimensions="0" ValueRank="1" BrowseName="EnumValues" NodeId="ns=1;i=6018" ParentNodeId="ns=1;i=6017">
+        <DisplayName>EnumValues</DisplayName>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference ReferenceType="HasModellingRule">i=78</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=6017</Reference>
+        </References>
+        <Value>
+            <uax:ListOfExtensionObject>
+                <uax:ExtensionObject>
+                    <uax:TypeId>
+                        <uax:Identifier>i=7616</uax:Identifier>
+                    </uax:TypeId>
+                    <uax:Body>
+                        <uax:EnumValueType>
+                            <uax:Value>0</uax:Value>
+                            <uax:DisplayName>
+                                <uax:Text>Off</uax:Text>
+                            </uax:DisplayName>
+                            <uax:Description/>
+                        </uax:EnumValueType>
+                    </uax:Body>
+                </uax:ExtensionObject>
+                <uax:ExtensionObject>
+                    <uax:TypeId>
+                        <uax:Identifier>i=7616</uax:Identifier>
+                    </uax:TypeId>
+                    <uax:Body>
+                        <uax:EnumValueType>
+                            <uax:Value>1</uax:Value>
+                            <uax:DisplayName>
+                                <uax:Text>Forward</uax:Text>
+                            </uax:DisplayName>
+                            <uax:Description/>
+                        </uax:EnumValueType>
+                    </uax:Body>
+                </uax:ExtensionObject>
+                <uax:ExtensionObject>
+                    <uax:TypeId>
+                        <uax:Identifier>i=7616</uax:Identifier>
+                    </uax:TypeId>
+                    <uax:Body>
+                        <uax:EnumValueType>
+                            <uax:Value>2</uax:Value>
+                            <uax:DisplayName>
+                                <uax:Text>Backward</uax:Text>
+                            </uax:DisplayName>
+                            <uax:Description/>
+                        </uax:EnumValueType>
+                    </uax:Body>
+                </uax:ExtensionObject>
+                <uax:ExtensionObject>
+                    <uax:TypeId>
+                        <uax:Identifier>i=7616</uax:Identifier>
+                    </uax:TypeId>
+                    <uax:Body>
+                        <uax:EnumValueType>
+                            <uax:Value>3</uax:Value>
+                            <uax:DisplayName>
+                                <uax:Text>Sidewards left</uax:Text>
+                            </uax:DisplayName>
+                            <uax:Description/>
+                        </uax:EnumValueType>
+                    </uax:Body>
+                </uax:ExtensionObject>
+                <uax:ExtensionObject>
+                    <uax:TypeId>
+                        <uax:Identifier>i=7616</uax:Identifier>
+                    </uax:TypeId>
+                    <uax:Body>
+                        <uax:EnumValueType>
+                            <uax:Value>4</uax:Value>
+                            <uax:DisplayName>
+                                <uax:Text>Sidewards right</uax:Text>
+                            </uax:DisplayName>
+                            <uax:Description/>
+                        </uax:EnumValueType>
+                    </uax:Body>
+                </uax:ExtensionObject>
+                <uax:ExtensionObject>
+                    <uax:TypeId>
+                        <uax:Identifier>i=7616</uax:Identifier>
+                    </uax:TypeId>
+                    <uax:Body>
+                        <uax:EnumValueType>
+                            <uax:Value>5</uax:Value>
+                            <uax:DisplayName>
+                                <uax:Text>Clockwise</uax:Text>
+                            </uax:DisplayName>
+                            <uax:Description/>
+                        </uax:EnumValueType>
+                    </uax:Body>
+                </uax:ExtensionObject>
+                <uax:ExtensionObject>
+                    <uax:TypeId>
+                        <uax:Identifier>i=7616</uax:Identifier>
+                    </uax:TypeId>
+                    <uax:Body>
+                        <uax:EnumValueType>
+                            <uax:Value>6</uax:Value>
+                            <uax:DisplayName>
+                                <uax:Text>Counter clockwise</uax:Text>
+                            </uax:DisplayName>
+                            <uax:Description/>
+                        </uax:EnumValueType>
+                    </uax:Body>
+                </uax:ExtensionObject>
+                <uax:ExtensionObject>
+                    <uax:TypeId>
+                        <uax:Identifier>i=7616</uax:Identifier>
+                    </uax:TypeId>
+                    <uax:Body>
+                        <uax:EnumValueType>
+                            <uax:Value>7</uax:Value>
+                            <uax:DisplayName>
+                                <uax:Text>Upwards</uax:Text>
+                            </uax:DisplayName>
+                            <uax:Description/>
+                        </uax:EnumValueType>
+                    </uax:Body>
+                </uax:ExtensionObject>
+                <uax:ExtensionObject>
+                    <uax:TypeId>
+                        <uax:Identifier>i=7616</uax:Identifier>
+                    </uax:TypeId>
+                    <uax:Body>
+                        <uax:EnumValueType>
+                            <uax:Value>8</uax:Value>
+                            <uax:DisplayName>
+                                <uax:Text>Downwards</uax:Text>
+                            </uax:DisplayName>
+                            <uax:Description/>
+                        </uax:EnumValueType>
+                    </uax:Body>
+                </uax:ExtensionObject>
+            </uax:ListOfExtensionObject>
+        </Value>
+    </UAVariable>
+    <UAVariable DataType="LocalizedText" BrowseName="ValueAsText" NodeId="ns=1;i=6019" ParentNodeId="ns=1;i=6017">
+        <DisplayName>ValueAsText</DisplayName>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference ReferenceType="HasModellingRule">i=78</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=6017</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable AccessLevel="3" DataType="Boolean" BrowseName="1:IsPresent" NodeId="ns=1;i=6016" ParentNodeId="ns=1;i=1008">
+        <DisplayName>IsPresent</DisplayName>
+        <Description>Variable indicates, whether the conveyor is currently connected to a machine. A value of TRUE indicates the conveyor is physically present and connected to a machine.</Description>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=63</Reference>
+            <Reference ReferenceType="HasModellingRule">i=80</Reference>
+            <Reference IsForward="false" ReferenceType="HasComponent">ns=1;i=1008</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable AccessLevel="3" DataType="Boolean" BrowseName="1:IsRunning" NodeId="ns=1;i=6014" ParentNodeId="ns=1;i=1008">
+        <DisplayName>IsRunning</DisplayName>
+        <Description>Indicates if the conveyor is currently running. This implies, that depending on the technology of the conveyor, the conveyor belt is moving, rolls are moving, air stream is active, or similar. It does not indicate if anything is currently transported. A value of TRUE indicates it is running.</Description>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=63</Reference>
+            <Reference ReferenceType="HasModellingRule">i=80</Reference>
+            <Reference IsForward="false" ReferenceType="HasComponent">ns=1;i=1008</Reference>
+        </References>
+    </UAVariable>
+    <UAObjectType BrowseName="1:IMachineryBeltConveyorOperationType" IsAbstract="true" NodeId="ns=1;i=1011">
+        <DisplayName>IMachineryBeltConveyorOperationType</DisplayName>
+        <Category>Machinery Components Conveyor BeltPosition</Category>
+        <Category>Machinery Components Conveyor BeltTension</Category>
+        <Category>Machinery Components Conveyor BeltThickness</Category>
+        <Documentation>https://reference.opcfoundation.org/specs/OPC-40001-5/13.5</Documentation>
+        <References>
+            <Reference IsForward="false" ReferenceType="HasSubtype">ns=1;i=1008</Reference>
+            <Reference ReferenceType="HasComponent">ns=1;i=6021</Reference>
+            <Reference ReferenceType="HasComponent">ns=1;i=6020</Reference>
+            <Reference ReferenceType="HasComponent">ns=1;i=6022</Reference>
+        </References>
+    </UAObjectType>
+    <UAVariable AccessLevel="3" DataType="Number" BrowseName="1:BeltPosition" NodeId="ns=1;i=6021" ParentNodeId="ns=1;i=1011">
+        <DisplayName>BeltPosition</DisplayName>
+        <Description>Indicates the current position of the belt of the conveyor. It can, for example, be expressed in percent, where 0 and 100 percent indicate the conveyor belt in the same position and the values in between the positions in between.</Description>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=15318</Reference>
+            <Reference ReferenceType="HasModellingRule">i=80</Reference>
+            <Reference IsForward="false" ReferenceType="HasComponent">ns=1;i=1011</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6091</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable DataType="EUInformation" BrowseName="EngineeringUnits" NodeId="ns=1;i=6091" ParentNodeId="ns=1;i=6021">
+        <DisplayName>EngineeringUnits</DisplayName>
+        <References>
+            <Reference ReferenceType="HasModellingRule">i=78</Reference>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=6021</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable AccessLevel="3" DataType="Number" BrowseName="1:BeltTension" NodeId="ns=1;i=6020" ParentNodeId="ns=1;i=1011">
+        <DisplayName>BeltTension</DisplayName>
+        <Description>Indicates the current tension of the belt of the conveyor.</Description>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=15318</Reference>
+            <Reference ReferenceType="HasModellingRule">i=80</Reference>
+            <Reference IsForward="false" ReferenceType="HasComponent">ns=1;i=1011</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6092</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable DataType="EUInformation" BrowseName="EngineeringUnits" NodeId="ns=1;i=6092" ParentNodeId="ns=1;i=6020">
+        <DisplayName>EngineeringUnits</DisplayName>
+        <References>
+            <Reference ReferenceType="HasModellingRule">i=78</Reference>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=6020</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable AccessLevel="3" DataType="Number" BrowseName="1:BeltThickness" NodeId="ns=1;i=6022" ParentNodeId="ns=1;i=1011">
+        <DisplayName>BeltThickness</DisplayName>
+        <Description>Indicates the current thickness of the belt of the conveyor. This is intended to be a measured value as the thickness typically decrees during operation.</Description>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=15318</Reference>
+            <Reference ReferenceType="HasModellingRule">i=80</Reference>
+            <Reference IsForward="false" ReferenceType="HasComponent">ns=1;i=1011</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6093</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable DataType="EUInformation" BrowseName="EngineeringUnits" NodeId="ns=1;i=6093" ParentNodeId="ns=1;i=6022">
+        <DisplayName>EngineeringUnits</DisplayName>
+        <References>
+            <Reference ReferenceType="HasModellingRule">i=78</Reference>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=6022</Reference>
+        </References>
+    </UAVariable>
+    <UAObjectType BrowseName="1:IMachineryDriveAxisType" IsAbstract="true" NodeId="ns=1;i=1015">
+        <DisplayName>IMachineryDriveAxisType</DisplayName>
+        <Category>Machinery Components DriveAxis Acceleration</Category>
+        <Category>Machinery Components DriveAxis AxisState</Category>
+        <Category>Machinery Components DriveAxis BrakeState</Category>
+        <Category>Machinery Components DriveAxis ControlMode</Category>
+        <Category>Machinery Components DriveAxis ConverterTemperature</Category>
+        <Category>Machinery Components DriveAxis MotorTemperature</Category>
+        <Category>Machinery Components DriveAxis ShaftTurningDirection</Category>
+        <Category>Machinery Components DriveAxis TorqueForce</Category>
+        <Category>Machinery Components DriveAxis Velocity</Category>
+        <Category>Machinery Components DriveAxis VelocityFollowingError</Category>
+        <Documentation>https://reference.opcfoundation.org/specs/OPC-40001-5/13.10</Documentation>
+        <References>
+            <Reference IsForward="false" ReferenceType="HasSubtype">i=17602</Reference>
+            <Reference ReferenceType="HasComponent">ns=1;i=6076</Reference>
+            <Reference ReferenceType="HasComponent">ns=1;i=6061</Reference>
+            <Reference ReferenceType="HasComponent">ns=1;i=6067</Reference>
+            <Reference ReferenceType="HasComponent">ns=1;i=6064</Reference>
+            <Reference ReferenceType="HasComponent">ns=1;i=6078</Reference>
+            <Reference ReferenceType="HasComponent">ns=1;i=6077</Reference>
+            <Reference ReferenceType="HasComponent">ns=1;i=6071</Reference>
+            <Reference ReferenceType="HasComponent">ns=1;i=6075</Reference>
+            <Reference ReferenceType="HasComponent">ns=1;i=6070</Reference>
+            <Reference ReferenceType="HasComponent">ns=1;i=6074</Reference>
+        </References>
+    </UAObjectType>
+    <UAVariable AccessLevel="3" DataType="Float" BrowseName="1:Acceleration" NodeId="ns=1;i=6076" ParentNodeId="ns=1;i=1015">
+        <DisplayName>Acceleration</DisplayName>
+        <Description>The current acceleration. A negative value represents deceleration.</Description>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=15318</Reference>
+            <Reference ReferenceType="HasModellingRule">i=80</Reference>
+            <Reference IsForward="false" ReferenceType="HasComponent">ns=1;i=1015</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6123</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable DataType="EUInformation" BrowseName="EngineeringUnits" NodeId="ns=1;i=6123" ParentNodeId="ns=1;i=6076">
+        <DisplayName>EngineeringUnits</DisplayName>
+        <References>
+            <Reference ReferenceType="HasModellingRule">i=78</Reference>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=6076</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable AccessLevel="3" DataType="UInt16" BrowseName="1:AxisState" NodeId="ns=1;i=6061" ParentNodeId="ns=1;i=1015">
+        <DisplayName>AxisState</DisplayName>
+        <Description>The current state of the axis.</Description>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=11238</Reference>
+            <Reference ReferenceType="HasModellingRule">i=80</Reference>
+            <Reference IsForward="false" ReferenceType="HasComponent">ns=1;i=1015</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6062</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6063</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable DataType="EnumValueType" ArrayDimensions="0" ValueRank="1" BrowseName="EnumValues" NodeId="ns=1;i=6062" ParentNodeId="ns=1;i=6061">
+        <DisplayName>EnumValues</DisplayName>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference ReferenceType="HasModellingRule">i=78</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=6061</Reference>
+        </References>
+        <Value>
+            <uax:ListOfExtensionObject>
+                <uax:ExtensionObject>
+                    <uax:TypeId>
+                        <uax:Identifier>i=7616</uax:Identifier>
+                    </uax:TypeId>
+                    <uax:Body>
+                        <uax:EnumValueType>
+                            <uax:Value>0</uax:Value>
+                            <uax:DisplayName>
+                                <uax:Text>SWITCHING_ON_INHIBITED</uax:Text>
+                            </uax:DisplayName>
+                            <uax:Description/>
+                        </uax:EnumValueType>
+                    </uax:Body>
+                </uax:ExtensionObject>
+                <uax:ExtensionObject>
+                    <uax:TypeId>
+                        <uax:Identifier>i=7616</uax:Identifier>
+                    </uax:TypeId>
+                    <uax:Body>
+                        <uax:EnumValueType>
+                            <uax:Value>1</uax:Value>
+                            <uax:DisplayName>
+                                <uax:Text>READY_FOR_SWITCHING_ON</uax:Text>
+                            </uax:DisplayName>
+                            <uax:Description/>
+                        </uax:EnumValueType>
+                    </uax:Body>
+                </uax:ExtensionObject>
+                <uax:ExtensionObject>
+                    <uax:TypeId>
+                        <uax:Identifier>i=7616</uax:Identifier>
+                    </uax:TypeId>
+                    <uax:Body>
+                        <uax:EnumValueType>
+                            <uax:Value>2</uax:Value>
+                            <uax:DisplayName>
+                                <uax:Text>SWITCHED_ON</uax:Text>
+                            </uax:DisplayName>
+                            <uax:Description/>
+                        </uax:EnumValueType>
+                    </uax:Body>
+                </uax:ExtensionObject>
+                <uax:ExtensionObject>
+                    <uax:TypeId>
+                        <uax:Identifier>i=7616</uax:Identifier>
+                    </uax:TypeId>
+                    <uax:Body>
+                        <uax:EnumValueType>
+                            <uax:Value>3</uax:Value>
+                            <uax:DisplayName>
+                                <uax:Text>OPERATION</uax:Text>
+                            </uax:DisplayName>
+                            <uax:Description/>
+                        </uax:EnumValueType>
+                    </uax:Body>
+                </uax:ExtensionObject>
+                <uax:ExtensionObject>
+                    <uax:TypeId>
+                        <uax:Identifier>i=7616</uax:Identifier>
+                    </uax:TypeId>
+                    <uax:Body>
+                        <uax:EnumValueType>
+                            <uax:Value>4</uax:Value>
+                            <uax:DisplayName>
+                                <uax:Text>RAMP_STOP</uax:Text>
+                            </uax:DisplayName>
+                            <uax:Description/>
+                        </uax:EnumValueType>
+                    </uax:Body>
+                </uax:ExtensionObject>
+                <uax:ExtensionObject>
+                    <uax:TypeId>
+                        <uax:Identifier>i=7616</uax:Identifier>
+                    </uax:TypeId>
+                    <uax:Body>
+                        <uax:EnumValueType>
+                            <uax:Value>5</uax:Value>
+                            <uax:DisplayName>
+                                <uax:Text>QUICK_STOP</uax:Text>
+                            </uax:DisplayName>
+                            <uax:Description/>
+                        </uax:EnumValueType>
+                    </uax:Body>
+                </uax:ExtensionObject>
+                <uax:ExtensionObject>
+                    <uax:TypeId>
+                        <uax:Identifier>i=7616</uax:Identifier>
+                    </uax:TypeId>
+                    <uax:Body>
+                        <uax:EnumValueType>
+                            <uax:Value>6</uax:Value>
+                            <uax:DisplayName>
+                                <uax:Text>POS_BASIC_STATE</uax:Text>
+                            </uax:DisplayName>
+                            <uax:Description/>
+                        </uax:EnumValueType>
+                    </uax:Body>
+                </uax:ExtensionObject>
+                <uax:ExtensionObject>
+                    <uax:TypeId>
+                        <uax:Identifier>i=7616</uax:Identifier>
+                    </uax:TypeId>
+                    <uax:Body>
+                        <uax:EnumValueType>
+                            <uax:Value>7</uax:Value>
+                            <uax:DisplayName>
+                                <uax:Text>POS_JOGGING</uax:Text>
+                            </uax:DisplayName>
+                            <uax:Description/>
+                        </uax:EnumValueType>
+                    </uax:Body>
+                </uax:ExtensionObject>
+                <uax:ExtensionObject>
+                    <uax:TypeId>
+                        <uax:Identifier>i=7616</uax:Identifier>
+                    </uax:TypeId>
+                    <uax:Body>
+                        <uax:EnumValueType>
+                            <uax:Value>8</uax:Value>
+                            <uax:DisplayName>
+                                <uax:Text>POS_BRAKING_WITH_RAMP</uax:Text>
+                            </uax:DisplayName>
+                            <uax:Description/>
+                        </uax:EnumValueType>
+                    </uax:Body>
+                </uax:ExtensionObject>
+                <uax:ExtensionObject>
+                    <uax:TypeId>
+                        <uax:Identifier>i=7616</uax:Identifier>
+                    </uax:TypeId>
+                    <uax:Body>
+                        <uax:EnumValueType>
+                            <uax:Value>9</uax:Value>
+                            <uax:DisplayName>
+                                <uax:Text>POS_HOMING_PROCEDURE</uax:Text>
+                            </uax:DisplayName>
+                            <uax:Description/>
+                        </uax:EnumValueType>
+                    </uax:Body>
+                </uax:ExtensionObject>
+                <uax:ExtensionObject>
+                    <uax:TypeId>
+                        <uax:Identifier>i=7616</uax:Identifier>
+                    </uax:TypeId>
+                    <uax:Body>
+                        <uax:EnumValueType>
+                            <uax:Value>10</uax:Value>
+                            <uax:DisplayName>
+                                <uax:Text>POS_TRAVERSING_TASK_ACTIVE</uax:Text>
+                            </uax:DisplayName>
+                            <uax:Description/>
+                        </uax:EnumValueType>
+                    </uax:Body>
+                </uax:ExtensionObject>
+                <uax:ExtensionObject>
+                    <uax:TypeId>
+                        <uax:Identifier>i=7616</uax:Identifier>
+                    </uax:TypeId>
+                    <uax:Body>
+                        <uax:EnumValueType>
+                            <uax:Value>11</uax:Value>
+                            <uax:DisplayName>
+                                <uax:Text>POS_INTERMEDIATE_STOP_STOPPED</uax:Text>
+                            </uax:DisplayName>
+                            <uax:Description/>
+                        </uax:EnumValueType>
+                    </uax:Body>
+                </uax:ExtensionObject>
+                <uax:ExtensionObject>
+                    <uax:TypeId>
+                        <uax:Identifier>i=7616</uax:Identifier>
+                    </uax:TypeId>
+                    <uax:Body>
+                        <uax:EnumValueType>
+                            <uax:Value>12</uax:Value>
+                            <uax:DisplayName>
+                                <uax:Text>POS_INTERMEDIATE_STOP_BRAKING</uax:Text>
+                            </uax:DisplayName>
+                            <uax:Description/>
+                        </uax:EnumValueType>
+                    </uax:Body>
+                </uax:ExtensionObject>
+                <uax:ExtensionObject>
+                    <uax:TypeId>
+                        <uax:Identifier>i=7616</uax:Identifier>
+                    </uax:TypeId>
+                    <uax:Body>
+                        <uax:EnumValueType>
+                            <uax:Value>13</uax:Value>
+                            <uax:DisplayName>
+                                <uax:Text>POS_SPINDLE_STOPPED</uax:Text>
+                            </uax:DisplayName>
+                            <uax:Description/>
+                        </uax:EnumValueType>
+                    </uax:Body>
+                </uax:ExtensionObject>
+                <uax:ExtensionObject>
+                    <uax:TypeId>
+                        <uax:Identifier>i=7616</uax:Identifier>
+                    </uax:TypeId>
+                    <uax:Body>
+                        <uax:EnumValueType>
+                            <uax:Value>14</uax:Value>
+                            <uax:DisplayName>
+                                <uax:Text>POS_SPINDLE_IN_TARGET_AREA</uax:Text>
+                            </uax:DisplayName>
+                            <uax:Description/>
+                        </uax:EnumValueType>
+                    </uax:Body>
+                </uax:ExtensionObject>
+                <uax:ExtensionObject>
+                    <uax:TypeId>
+                        <uax:Identifier>i=7616</uax:Identifier>
+                    </uax:TypeId>
+                    <uax:Body>
+                        <uax:EnumValueType>
+                            <uax:Value>15</uax:Value>
+                            <uax:DisplayName>
+                                <uax:Text>POS_SPINDLE_ACCELERATING</uax:Text>
+                            </uax:DisplayName>
+                            <uax:Description/>
+                        </uax:EnumValueType>
+                    </uax:Body>
+                </uax:ExtensionObject>
+                <uax:ExtensionObject>
+                    <uax:TypeId>
+                        <uax:Identifier>i=7616</uax:Identifier>
+                    </uax:TypeId>
+                    <uax:Body>
+                        <uax:EnumValueType>
+                            <uax:Value>16</uax:Value>
+                            <uax:DisplayName>
+                                <uax:Text>POS_SPINDLE_DECELERATING</uax:Text>
+                            </uax:DisplayName>
+                            <uax:Description/>
+                        </uax:EnumValueType>
+                    </uax:Body>
+                </uax:ExtensionObject>
+                <uax:ExtensionObject>
+                    <uax:TypeId>
+                        <uax:Identifier>i=7616</uax:Identifier>
+                    </uax:TypeId>
+                    <uax:Body>
+                        <uax:EnumValueType>
+                            <uax:Value>17</uax:Value>
+                            <uax:DisplayName>
+                                <uax:Text>POS_SPINDLE_PARKED</uax:Text>
+                            </uax:DisplayName>
+                            <uax:Description/>
+                        </uax:EnumValueType>
+                    </uax:Body>
+                </uax:ExtensionObject>
+            </uax:ListOfExtensionObject>
+        </Value>
+    </UAVariable>
+    <UAVariable DataType="LocalizedText" BrowseName="ValueAsText" NodeId="ns=1;i=6063" ParentNodeId="ns=1;i=6061">
+        <DisplayName>ValueAsText</DisplayName>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference ReferenceType="HasModellingRule">i=78</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=6061</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable AccessLevel="3" DataType="UInt16" BrowseName="1:BrakeState" NodeId="ns=1;i=6067" ParentNodeId="ns=1;i=1015">
+        <DisplayName>BrakeState</DisplayName>
+        <Description>Indicates the current state of the brake. The Variable shall not be provided if the axis has no brake.</Description>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=11238</Reference>
+            <Reference ReferenceType="HasModellingRule">i=80</Reference>
+            <Reference IsForward="false" ReferenceType="HasComponent">ns=1;i=1015</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6068</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6069</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable DataType="EnumValueType" ArrayDimensions="0" ValueRank="1" BrowseName="EnumValues" NodeId="ns=1;i=6068" ParentNodeId="ns=1;i=6067">
+        <DisplayName>EnumValues</DisplayName>
+        <References>
+            <Reference ReferenceType="HasModellingRule">i=78</Reference>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=6067</Reference>
+        </References>
+        <Value>
+            <uax:ListOfExtensionObject>
+                <uax:ExtensionObject>
+                    <uax:TypeId>
+                        <uax:Identifier>i=7616</uax:Identifier>
+                    </uax:TypeId>
+                    <uax:Body>
+                        <uax:EnumValueType>
+                            <uax:Value>0</uax:Value>
+                            <uax:DisplayName>
+                                <uax:Text>NO_BRAKE</uax:Text>
+                            </uax:DisplayName>
+                            <uax:Description>
+                                <uax:Text>No brake.</uax:Text>
+                            </uax:Description>
+                        </uax:EnumValueType>
+                    </uax:Body>
+                </uax:ExtensionObject>
+                <uax:ExtensionObject>
+                    <uax:TypeId>
+                        <uax:Identifier>i=7616</uax:Identifier>
+                    </uax:TypeId>
+                    <uax:Body>
+                        <uax:EnumValueType>
+                            <uax:Value>1</uax:Value>
+                            <uax:DisplayName>
+                                <uax:Text>OPEN_BRAKE</uax:Text>
+                            </uax:DisplayName>
+                            <uax:Description>
+                                <uax:Text>Brake is open and has no effect.</uax:Text>
+                            </uax:Description>
+                        </uax:EnumValueType>
+                    </uax:Body>
+                </uax:ExtensionObject>
+                <uax:ExtensionObject>
+                    <uax:TypeId>
+                        <uax:Identifier>i=7616</uax:Identifier>
+                    </uax:TypeId>
+                    <uax:Body>
+                        <uax:EnumValueType>
+                            <uax:Value>2</uax:Value>
+                            <uax:DisplayName>
+                                <uax:Text>MECHANIC_BRAKE_APPLIED</uax:Text>
+                            </uax:DisplayName>
+                            <uax:Description>
+                                <uax:Text>The mechanic brake is active.</uax:Text>
+                            </uax:Description>
+                        </uax:EnumValueType>
+                    </uax:Body>
+                </uax:ExtensionObject>
+                <uax:ExtensionObject>
+                    <uax:TypeId>
+                        <uax:Identifier>i=7616</uax:Identifier>
+                    </uax:TypeId>
+                    <uax:Body>
+                        <uax:EnumValueType>
+                            <uax:Value>3</uax:Value>
+                            <uax:DisplayName>
+                                <uax:Text>DC_BRAKE_APPLIED</uax:Text>
+                            </uax:DisplayName>
+                            <uax:Description>
+                                <uax:Text>The DC brake is active.</uax:Text>
+                            </uax:Description>
+                        </uax:EnumValueType>
+                    </uax:Body>
+                </uax:ExtensionObject>
+                <uax:ExtensionObject>
+                    <uax:TypeId>
+                        <uax:Identifier>i=7616</uax:Identifier>
+                    </uax:TypeId>
+                    <uax:Body>
+                        <uax:EnumValueType>
+                            <uax:Value>4</uax:Value>
+                            <uax:DisplayName>
+                                <uax:Text>ROTOR_SHORT_APPLIED</uax:Text>
+                            </uax:DisplayName>
+                            <uax:Description>
+                                <uax:Text>Brake is open and has no effect.</uax:Text>
+                            </uax:Description>
+                        </uax:EnumValueType>
+                    </uax:Body>
+                </uax:ExtensionObject>
+                <uax:ExtensionObject>
+                    <uax:TypeId>
+                        <uax:Identifier>i=7616</uax:Identifier>
+                    </uax:TypeId>
+                    <uax:Body>
+                        <uax:EnumValueType>
+                            <uax:Value>5</uax:Value>
+                            <uax:DisplayName>
+                                <uax:Text>BRAKE_TEST</uax:Text>
+                            </uax:DisplayName>
+                            <uax:Description>
+                                <uax:Text>Brake is testing.</uax:Text>
+                            </uax:Description>
+                        </uax:EnumValueType>
+                    </uax:Body>
+                </uax:ExtensionObject>
+            </uax:ListOfExtensionObject>
+        </Value>
+    </UAVariable>
+    <UAVariable DataType="LocalizedText" BrowseName="ValueAsText" NodeId="ns=1;i=6069" ParentNodeId="ns=1;i=6067">
+        <DisplayName>ValueAsText</DisplayName>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference ReferenceType="HasModellingRule">i=78</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=6067</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable AccessLevel="3" DataType="UInt16" BrowseName="1:ControlMode" NodeId="ns=1;i=6064" ParentNodeId="ns=1;i=1015">
+        <DisplayName>ControlMode</DisplayName>
+        <Description>The desired state of the axis.</Description>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=11238</Reference>
+            <Reference ReferenceType="HasModellingRule">i=80</Reference>
+            <Reference IsForward="false" ReferenceType="HasComponent">ns=1;i=1015</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6065</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6066</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable DataType="EnumValueType" ArrayDimensions="0" ValueRank="1" BrowseName="EnumValues" NodeId="ns=1;i=6065" ParentNodeId="ns=1;i=6064">
+        <DisplayName>EnumValues</DisplayName>
+        <References>
+            <Reference ReferenceType="HasModellingRule">i=78</Reference>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=6064</Reference>
+        </References>
+        <Value>
+            <uax:ListOfExtensionObject>
+                <uax:ExtensionObject>
+                    <uax:TypeId>
+                        <uax:Identifier>i=7616</uax:Identifier>
+                    </uax:TypeId>
+                    <uax:Body>
+                        <uax:EnumValueType>
+                            <uax:Value>0</uax:Value>
+                            <uax:DisplayName>
+                                <uax:Text>TORQUE_CONTROL</uax:Text>
+                            </uax:DisplayName>
+                            <uax:Description/>
+                        </uax:EnumValueType>
+                    </uax:Body>
+                </uax:ExtensionObject>
+                <uax:ExtensionObject>
+                    <uax:TypeId>
+                        <uax:Identifier>i=7616</uax:Identifier>
+                    </uax:TypeId>
+                    <uax:Body>
+                        <uax:EnumValueType>
+                            <uax:Value>1</uax:Value>
+                            <uax:DisplayName>
+                                <uax:Text>TORQUE_CONTROL_SENSORLESS</uax:Text>
+                            </uax:DisplayName>
+                            <uax:Description/>
+                        </uax:EnumValueType>
+                    </uax:Body>
+                </uax:ExtensionObject>
+                <uax:ExtensionObject>
+                    <uax:TypeId>
+                        <uax:Identifier>i=7616</uax:Identifier>
+                    </uax:TypeId>
+                    <uax:Body>
+                        <uax:EnumValueType>
+                            <uax:Value>2</uax:Value>
+                            <uax:DisplayName>
+                                <uax:Text>FORCE_CONTROL</uax:Text>
+                            </uax:DisplayName>
+                            <uax:Description/>
+                        </uax:EnumValueType>
+                    </uax:Body>
+                </uax:ExtensionObject>
+                <uax:ExtensionObject>
+                    <uax:TypeId>
+                        <uax:Identifier>i=7616</uax:Identifier>
+                    </uax:TypeId>
+                    <uax:Body>
+                        <uax:EnumValueType>
+                            <uax:Value>3</uax:Value>
+                            <uax:DisplayName>
+                                <uax:Text>FORCE_CONTROL_SENSORLESS</uax:Text>
+                            </uax:DisplayName>
+                            <uax:Description/>
+                        </uax:EnumValueType>
+                    </uax:Body>
+                </uax:ExtensionObject>
+                <uax:ExtensionObject>
+                    <uax:TypeId>
+                        <uax:Identifier>i=7616</uax:Identifier>
+                    </uax:TypeId>
+                    <uax:Body>
+                        <uax:EnumValueType>
+                            <uax:Value>4</uax:Value>
+                            <uax:DisplayName>
+                                <uax:Text>SPEED_CONTROL</uax:Text>
+                            </uax:DisplayName>
+                            <uax:Description/>
+                        </uax:EnumValueType>
+                    </uax:Body>
+                </uax:ExtensionObject>
+                <uax:ExtensionObject>
+                    <uax:TypeId>
+                        <uax:Identifier>i=7616</uax:Identifier>
+                    </uax:TypeId>
+                    <uax:Body>
+                        <uax:EnumValueType>
+                            <uax:Value>5</uax:Value>
+                            <uax:DisplayName>
+                                <uax:Text>SPEED_CONTROL_SENSORLESS</uax:Text>
+                            </uax:DisplayName>
+                            <uax:Description/>
+                        </uax:EnumValueType>
+                    </uax:Body>
+                </uax:ExtensionObject>
+                <uax:ExtensionObject>
+                    <uax:TypeId>
+                        <uax:Identifier>i=7616</uax:Identifier>
+                    </uax:TypeId>
+                    <uax:Body>
+                        <uax:EnumValueType>
+                            <uax:Value>6</uax:Value>
+                            <uax:DisplayName>
+                                <uax:Text>SPEED_CONTROL_DSC</uax:Text>
+                            </uax:DisplayName>
+                            <uax:Description/>
+                        </uax:EnumValueType>
+                    </uax:Body>
+                </uax:ExtensionObject>
+                <uax:ExtensionObject>
+                    <uax:TypeId>
+                        <uax:Identifier>i=7616</uax:Identifier>
+                    </uax:TypeId>
+                    <uax:Body>
+                        <uax:EnumValueType>
+                            <uax:Value>7</uax:Value>
+                            <uax:DisplayName>
+                                <uax:Text>POSITION_CONTROL</uax:Text>
+                            </uax:DisplayName>
+                            <uax:Description/>
+                        </uax:EnumValueType>
+                    </uax:Body>
+                </uax:ExtensionObject>
+                <uax:ExtensionObject>
+                    <uax:TypeId>
+                        <uax:Identifier>i=7616</uax:Identifier>
+                    </uax:TypeId>
+                    <uax:Body>
+                        <uax:EnumValueType>
+                            <uax:Value>8</uax:Value>
+                            <uax:DisplayName>
+                                <uax:Text>POSITION_CONTROL_SENSORLESS</uax:Text>
+                            </uax:DisplayName>
+                            <uax:Description/>
+                        </uax:EnumValueType>
+                    </uax:Body>
+                </uax:ExtensionObject>
+                <uax:ExtensionObject>
+                    <uax:TypeId>
+                        <uax:Identifier>i=7616</uax:Identifier>
+                    </uax:TypeId>
+                    <uax:Body>
+                        <uax:EnumValueType>
+                            <uax:Value>9</uax:Value>
+                            <uax:DisplayName>
+                                <uax:Text>UF_CONTROL</uax:Text>
+                            </uax:DisplayName>
+                            <uax:Description/>
+                        </uax:EnumValueType>
+                    </uax:Body>
+                </uax:ExtensionObject>
+            </uax:ListOfExtensionObject>
+        </Value>
+    </UAVariable>
+    <UAVariable DataType="LocalizedText" BrowseName="ValueAsText" NodeId="ns=1;i=6066" ParentNodeId="ns=1;i=6064">
+        <DisplayName>ValueAsText</DisplayName>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference ReferenceType="HasModellingRule">i=78</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=6064</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable AccessLevel="3" DataType="Float" BrowseName="1:ConverterTemperature" NodeId="ns=1;i=6078" ParentNodeId="ns=1;i=1015">
+        <DisplayName>ConverterTemperature</DisplayName>
+        <Description>The current temperature of the converter supplying power from the motor to the axis.</Description>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=15318</Reference>
+            <Reference ReferenceType="HasModellingRule">i=80</Reference>
+            <Reference IsForward="false" ReferenceType="HasComponent">ns=1;i=1015</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6125</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable DataType="EUInformation" BrowseName="EngineeringUnits" NodeId="ns=1;i=6125" ParentNodeId="ns=1;i=6078">
+        <DisplayName>EngineeringUnits</DisplayName>
+        <References>
+            <Reference ReferenceType="HasModellingRule">i=78</Reference>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=6078</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable AccessLevel="3" DataType="Float" BrowseName="1:MotorTemperature" NodeId="ns=1;i=6077" ParentNodeId="ns=1;i=1015">
+        <DisplayName>MotorTemperature</DisplayName>
+        <Description>The current temperature of the motor driving the axis.</Description>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=15318</Reference>
+            <Reference ReferenceType="HasModellingRule">i=80</Reference>
+            <Reference IsForward="false" ReferenceType="HasComponent">ns=1;i=1015</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6124</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable DataType="EUInformation" BrowseName="EngineeringUnits" NodeId="ns=1;i=6124" ParentNodeId="ns=1;i=6077">
+        <DisplayName>EngineeringUnits</DisplayName>
+        <References>
+            <Reference ReferenceType="HasModellingRule">i=78</Reference>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=6077</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable AccessLevel="3" DataType="UInt16" BrowseName="1:ShaftTurningDirection" NodeId="ns=1;i=6071" ParentNodeId="ns=1;i=1015">
+        <DisplayName>ShaftTurningDirection</DisplayName>
+        <Description>The direction in which the axis is moving.</Description>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=11238</Reference>
+            <Reference ReferenceType="HasModellingRule">i=80</Reference>
+            <Reference IsForward="false" ReferenceType="HasComponent">ns=1;i=1015</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6072</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6073</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable DataType="EnumValueType" ArrayDimensions="0" ValueRank="1" BrowseName="EnumValues" NodeId="ns=1;i=6072" ParentNodeId="ns=1;i=6071">
+        <DisplayName>EnumValues</DisplayName>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference ReferenceType="HasModellingRule">i=78</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=6071</Reference>
+        </References>
+        <Value>
+            <uax:ListOfExtensionObject>
+                <uax:ExtensionObject>
+                    <uax:TypeId>
+                        <uax:Identifier>i=7616</uax:Identifier>
+                    </uax:TypeId>
+                    <uax:Body>
+                        <uax:EnumValueType>
+                            <uax:Value>0</uax:Value>
+                            <uax:DisplayName>
+                                <uax:Text>Stopped</uax:Text>
+                            </uax:DisplayName>
+                            <uax:Description/>
+                        </uax:EnumValueType>
+                    </uax:Body>
+                </uax:ExtensionObject>
+                <uax:ExtensionObject>
+                    <uax:TypeId>
+                        <uax:Identifier>i=7616</uax:Identifier>
+                    </uax:TypeId>
+                    <uax:Body>
+                        <uax:EnumValueType>
+                            <uax:Value>1</uax:Value>
+                            <uax:DisplayName>
+                                <uax:Text>Clockwise</uax:Text>
+                            </uax:DisplayName>
+                            <uax:Description/>
+                        </uax:EnumValueType>
+                    </uax:Body>
+                </uax:ExtensionObject>
+                <uax:ExtensionObject>
+                    <uax:TypeId>
+                        <uax:Identifier>i=7616</uax:Identifier>
+                    </uax:TypeId>
+                    <uax:Body>
+                        <uax:EnumValueType>
+                            <uax:Value>2</uax:Value>
+                            <uax:DisplayName>
+                                <uax:Text>CounterClockwise</uax:Text>
+                            </uax:DisplayName>
+                            <uax:Description/>
+                        </uax:EnumValueType>
+                    </uax:Body>
+                </uax:ExtensionObject>
+            </uax:ListOfExtensionObject>
+        </Value>
+    </UAVariable>
+    <UAVariable DataType="LocalizedText" BrowseName="ValueAsText" NodeId="ns=1;i=6073" ParentNodeId="ns=1;i=6071">
+        <DisplayName>ValueAsText</DisplayName>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference ReferenceType="HasModellingRule">i=78</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=6071</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable AccessLevel="3" DataType="Float" BrowseName="1:TorqueForce" NodeId="ns=1;i=6075" ParentNodeId="ns=1;i=1015">
+        <DisplayName>TorqueForce</DisplayName>
+        <Description>The current torque for a rotatory axis and force for a linear axis.</Description>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=15318</Reference>
+            <Reference ReferenceType="HasModellingRule">i=80</Reference>
+            <Reference IsForward="false" ReferenceType="HasComponent">ns=1;i=1015</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6122</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable DataType="EUInformation" BrowseName="EngineeringUnits" NodeId="ns=1;i=6122" ParentNodeId="ns=1;i=6075">
+        <DisplayName>EngineeringUnits</DisplayName>
+        <References>
+            <Reference ReferenceType="HasModellingRule">i=78</Reference>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=6075</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable AccessLevel="3" DataType="Float" BrowseName="1:Velocity" NodeId="ns=1;i=6070" ParentNodeId="ns=1;i=1015">
+        <DisplayName>Velocity</DisplayName>
+        <Description>The current velocity.</Description>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=15318</Reference>
+            <Reference ReferenceType="HasModellingRule">i=80</Reference>
+            <Reference IsForward="false" ReferenceType="HasComponent">ns=1;i=1015</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6120</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable DataType="EUInformation" BrowseName="EngineeringUnits" NodeId="ns=1;i=6120" ParentNodeId="ns=1;i=6070">
+        <DisplayName>EngineeringUnits</DisplayName>
+        <References>
+            <Reference ReferenceType="HasModellingRule">i=78</Reference>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=6070</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable AccessLevel="3" DataType="Float" BrowseName="1:VelocityFollowingError" NodeId="ns=1;i=6074" ParentNodeId="ns=1;i=1015">
+        <DisplayName>VelocityFollowingError</DisplayName>
+        <Description>The difference between the commanded velocity (e.g., defined by a setpoint) and the current Velocity value.</Description>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=15318</Reference>
+            <Reference ReferenceType="HasModellingRule">i=80</Reference>
+            <Reference IsForward="false" ReferenceType="HasComponent">ns=1;i=1015</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6121</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable DataType="EUInformation" BrowseName="EngineeringUnits" NodeId="ns=1;i=6121" ParentNodeId="ns=1;i=6074">
+        <DisplayName>EngineeringUnits</DisplayName>
+        <References>
+            <Reference ReferenceType="HasModellingRule">i=78</Reference>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=6074</Reference>
+        </References>
+    </UAVariable>
+    <UAObjectType BrowseName="1:IMachineryServoDriveAxisType" IsAbstract="true" NodeId="ns=1;i=1019">
+        <DisplayName>IMachineryServoDriveAxisType</DisplayName>
+        <Category>Machinery Components DriveAxis HomingState</Category>
+        <Category>Machinery Components DriveAxis Position</Category>
+        <Category>Machinery Components DriveAxis PositionFollowingError</Category>
+        <Category>Machinery Components DriveAxis PositionZeroOffset</Category>
+        <Documentation>https://reference.opcfoundation.org/specs/OPC-40001-5/13.11</Documentation>
+        <References>
+            <Reference IsForward="false" ReferenceType="HasSubtype">ns=1;i=1015</Reference>
+            <Reference ReferenceType="HasComponent">ns=1;i=6079</Reference>
+            <Reference ReferenceType="HasComponent">ns=1;i=6082</Reference>
+            <Reference ReferenceType="HasComponent">ns=1;i=6083</Reference>
+            <Reference ReferenceType="HasComponent">ns=1;i=6084</Reference>
+        </References>
+    </UAObjectType>
+    <UAVariable AccessLevel="3" DataType="UInt16" BrowseName="1:HomingState" NodeId="ns=1;i=6079" ParentNodeId="ns=1;i=1019">
+        <DisplayName>HomingState</DisplayName>
+        <Description>The homing status of the axis. A referenced axis has been moved to its home position, allowing its exact position to be accurately determined.</Description>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=11238</Reference>
+            <Reference ReferenceType="HasModellingRule">i=80</Reference>
+            <Reference IsForward="false" ReferenceType="HasComponent">ns=1;i=1019</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6080</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6081</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable DataType="EnumValueType" ArrayDimensions="0" ValueRank="1" BrowseName="EnumValues" NodeId="ns=1;i=6080" ParentNodeId="ns=1;i=6079">
+        <DisplayName>EnumValues</DisplayName>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference ReferenceType="HasModellingRule">i=78</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=6079</Reference>
+        </References>
+        <Value>
+            <uax:ListOfExtensionObject>
+                <uax:ExtensionObject>
+                    <uax:TypeId>
+                        <uax:Identifier>i=7616</uax:Identifier>
+                    </uax:TypeId>
+                    <uax:Body>
+                        <uax:EnumValueType>
+                            <uax:Value>0</uax:Value>
+                            <uax:DisplayName>
+                                <uax:Text>NOT_REFERENCED</uax:Text>
+                            </uax:DisplayName>
+                            <uax:Description/>
+                        </uax:EnumValueType>
+                    </uax:Body>
+                </uax:ExtensionObject>
+                <uax:ExtensionObject>
+                    <uax:TypeId>
+                        <uax:Identifier>i=7616</uax:Identifier>
+                    </uax:TypeId>
+                    <uax:Body>
+                        <uax:EnumValueType>
+                            <uax:Value>1</uax:Value>
+                            <uax:DisplayName>
+                                <uax:Text>REFERENCED</uax:Text>
+                            </uax:DisplayName>
+                            <uax:Description/>
+                        </uax:EnumValueType>
+                    </uax:Body>
+                </uax:ExtensionObject>
+            </uax:ListOfExtensionObject>
+        </Value>
+    </UAVariable>
+    <UAVariable DataType="LocalizedText" BrowseName="ValueAsText" NodeId="ns=1;i=6081" ParentNodeId="ns=1;i=6079">
+        <DisplayName>ValueAsText</DisplayName>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference ReferenceType="HasModellingRule">i=78</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=6079</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable AccessLevel="3" DataType="Double" BrowseName="1:Position" NodeId="ns=1;i=6082" ParentNodeId="ns=1;i=1019">
+        <DisplayName>Position</DisplayName>
+        <Description>The current axis position as provided by the direct measurement system, for example a rotary encoder mounted directly on the axis. This variable shall not be used when the axis is configured as a spindle.</Description>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=15318</Reference>
+            <Reference ReferenceType="HasModellingRule">i=80</Reference>
+            <Reference IsForward="false" ReferenceType="HasComponent">ns=1;i=1019</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6126</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable DataType="EUInformation" BrowseName="EngineeringUnits" NodeId="ns=1;i=6126" ParentNodeId="ns=1;i=6082">
+        <DisplayName>EngineeringUnits</DisplayName>
+        <References>
+            <Reference ReferenceType="HasModellingRule">i=78</Reference>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=6082</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable AccessLevel="3" DataType="Float" BrowseName="1:PositionFollowingError" NodeId="ns=1;i=6083" ParentNodeId="ns=1;i=1019">
+        <DisplayName>PositionFollowingError</DisplayName>
+        <Description>The difference between the commanded position (e.g., defined by a setpoint) and the current Position value. This variable shall not be used when the axis is configured as a spindle.</Description>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=15318</Reference>
+            <Reference ReferenceType="HasModellingRule">i=80</Reference>
+            <Reference IsForward="false" ReferenceType="HasComponent">ns=1;i=1019</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6127</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable DataType="EUInformation" BrowseName="EngineeringUnits" NodeId="ns=1;i=6127" ParentNodeId="ns=1;i=6083">
+        <DisplayName>EngineeringUnits</DisplayName>
+        <References>
+            <Reference ReferenceType="HasModellingRule">i=78</Reference>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=6083</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable AccessLevel="3" DataType="Float" BrowseName="1:PositionZeroOffset" NodeId="ns=1;i=6084" ParentNodeId="ns=1;i=1019">
+        <DisplayName>PositionZeroOffset</DisplayName>
+        <Description>The currently active axis offset. This variable shall not be used when the axis is configured as a spindle.</Description>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=15318</Reference>
+            <Reference ReferenceType="HasModellingRule">i=80</Reference>
+            <Reference IsForward="false" ReferenceType="HasComponent">ns=1;i=1019</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6128</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable DataType="EUInformation" BrowseName="EngineeringUnits" NodeId="ns=1;i=6128" ParentNodeId="ns=1;i=6084">
+        <DisplayName>EngineeringUnits</DisplayName>
+        <References>
+            <Reference ReferenceType="HasModellingRule">i=78</Reference>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=6084</Reference>
+        </References>
+    </UAVariable>
+    <UAObjectType BrowseName="1:IMachineryFilterStatusType" IsAbstract="true" NodeId="ns=1;i=1004">
+        <DisplayName>IMachineryFilterStatusType</DisplayName>
+        <Category>Machinery Components FilterStatus</Category>
+        <Documentation>https://reference.opcfoundation.org/specs/OPC-40001-5/13.3</Documentation>
+        <References>
+            <Reference IsForward="false" ReferenceType="HasSubtype">i=17602</Reference>
+            <Reference ReferenceType="HasComponent">ns=1;i=6010</Reference>
+        </References>
+    </UAObjectType>
+    <UAVariable AccessLevel="3" DataType="Number" BrowseName="1:FilterStatus" NodeId="ns=1;i=6010" ParentNodeId="ns=1;i=1004">
+        <DisplayName>FilterStatus</DisplayName>
+        <Description>Provides the status of the filter used in the device and thereby indicates when the filter should be replaced.</Description>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">ns=2;i=468</Reference>
+            <Reference ReferenceType="HasModellingRule">i=80</Reference>
+            <Reference IsForward="false" ReferenceType="HasComponent">ns=1;i=1004</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6013</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6011</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6012</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable DataType="EUInformation" BrowseName="EngineeringUnits" NodeId="ns=1;i=6013" ParentNodeId="ns=1;i=6010">
+        <DisplayName>EngineeringUnits</DisplayName>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference ReferenceType="HasModellingRule">i=78</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=6010</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable DataType="Number" BrowseName="2:LimitValue" NodeId="ns=1;i=6011" ParentNodeId="ns=1;i=6010">
+        <DisplayName>LimitValue</DisplayName>
+        <Description>LimitValue indicates when the end of lifetime has been reached.</Description>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference ReferenceType="HasModellingRule">i=78</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=6010</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable DataType="Number" BrowseName="2:StartValue" NodeId="ns=1;i=6012" ParentNodeId="ns=1;i=6010">
+        <DisplayName>StartValue</DisplayName>
+        <Description>StartValue indicates the initial value, when there is still the full lifetime left.</Description>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference ReferenceType="HasModellingRule">i=78</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=6010</Reference>
+        </References>
+    </UAVariable>
+    <UAObjectType BrowseName="1:IMachineryLubricantStatusType" IsAbstract="true" NodeId="ns=1;i=1006">
+        <DisplayName>IMachineryLubricantStatusType</DisplayName>
+        <Category>Machinery Components LubricantStatus</Category>
+        <Documentation>https://reference.opcfoundation.org/specs/OPC-40001-5/13.2</Documentation>
+        <References>
+            <Reference IsForward="false" ReferenceType="HasSubtype">i=17602</Reference>
+            <Reference ReferenceType="HasComponent">ns=1;i=6006</Reference>
+        </References>
+    </UAObjectType>
+    <UAVariable AccessLevel="3" DataType="Number" BrowseName="1:LubricantStatus" NodeId="ns=1;i=6006" ParentNodeId="ns=1;i=1006">
+        <DisplayName>LubricantStatus</DisplayName>
+        <Description>Provides the status of the lubricant used in the device and thereby indicates when the lubricant should be replaced.</Description>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">ns=2;i=468</Reference>
+            <Reference ReferenceType="HasModellingRule">i=80</Reference>
+            <Reference IsForward="false" ReferenceType="HasComponent">ns=1;i=1006</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6009</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6007</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6008</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable DataType="EUInformation" BrowseName="EngineeringUnits" NodeId="ns=1;i=6009" ParentNodeId="ns=1;i=6006">
+        <DisplayName>EngineeringUnits</DisplayName>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference ReferenceType="HasModellingRule">i=78</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=6006</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable DataType="Number" BrowseName="2:LimitValue" NodeId="ns=1;i=6007" ParentNodeId="ns=1;i=6006">
+        <DisplayName>LimitValue</DisplayName>
+        <Description>LimitValue indicates when the end of lifetime has been reached.</Description>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference ReferenceType="HasModellingRule">i=78</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=6006</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable DataType="Number" BrowseName="2:StartValue" NodeId="ns=1;i=6008" ParentNodeId="ns=1;i=6006">
+        <DisplayName>StartValue</DisplayName>
+        <Description>StartValue indicates the initial value, when there is still the full lifetime left.</Description>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference ReferenceType="HasModellingRule">i=78</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=6006</Reference>
+        </References>
+    </UAVariable>
+    <UAObjectType BrowseName="1:IMachineryPumpType" IsAbstract="true" NodeId="ns=1;i=1003">
+        <DisplayName>IMachineryPumpType</DisplayName>
+        <Category>Machinery Components Pump InletPressure</Category>
+        <Category>Machinery Components Pump MassFlowRate</Category>
+        <Category>Machinery Components Pump OutletPressure</Category>
+        <Category>Machinery Components Pump PumpingFrequency</Category>
+        <Category>Machinery Components Pump VolumeFlowRate</Category>
+        <Documentation>https://reference.opcfoundation.org/specs/OPC-40001-5/13.1</Documentation>
+        <References>
+            <Reference IsForward="false" ReferenceType="HasSubtype">i=17602</Reference>
+            <Reference ReferenceType="HasComponent">ns=1;i=6004</Reference>
+            <Reference ReferenceType="HasComponent">ns=1;i=6002</Reference>
+            <Reference ReferenceType="HasComponent">ns=1;i=6005</Reference>
+            <Reference ReferenceType="HasComponent">ns=1;i=6003</Reference>
+            <Reference ReferenceType="HasComponent">ns=1;i=6001</Reference>
+        </References>
+    </UAObjectType>
+    <UAVariable DataType="Double" BrowseName="1:InletPressure" NodeId="ns=1;i=6004" ParentNodeId="ns=1;i=1003">
+        <DisplayName>InletPressure</DisplayName>
+        <Description>Provides the actual pressure at the inlet of the pump.</Description>
+        <References>
+            <Reference ReferenceType="HasModellingRule">i=80</Reference>
+            <Reference ReferenceType="HasTypeDefinition">i=15318</Reference>
+            <Reference IsForward="false" ReferenceType="HasComponent">ns=1;i=1003</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6085</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable DataType="EUInformation" BrowseName="EngineeringUnits" NodeId="ns=1;i=6085" ParentNodeId="ns=1;i=6004">
+        <DisplayName>EngineeringUnits</DisplayName>
+        <References>
+            <Reference ReferenceType="HasModellingRule">i=78</Reference>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=6004</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable DataType="Double" BrowseName="1:MassFlowRate" NodeId="ns=1;i=6002" ParentNodeId="ns=1;i=1003">
+        <DisplayName>MassFlowRate</DisplayName>
+        <Description>Provides the actual mass flow rate of the pump. The MassFlowRate is typically provided for liquid pumps.</Description>
+        <References>
+            <Reference ReferenceType="HasModellingRule">i=80</Reference>
+            <Reference ReferenceType="HasTypeDefinition">i=15318</Reference>
+            <Reference IsForward="false" ReferenceType="HasComponent">ns=1;i=1003</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6086</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable DataType="EUInformation" BrowseName="EngineeringUnits" NodeId="ns=1;i=6086" ParentNodeId="ns=1;i=6002">
+        <DisplayName>EngineeringUnits</DisplayName>
+        <References>
+            <Reference ReferenceType="HasModellingRule">i=78</Reference>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=6002</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable DataType="Double" BrowseName="1:OutletPressure" NodeId="ns=1;i=6005" ParentNodeId="ns=1;i=1003">
+        <DisplayName>OutletPressure</DisplayName>
+        <Description>Provides the actual pressure at the outlet of the pump.</Description>
+        <References>
+            <Reference ReferenceType="HasModellingRule">i=80</Reference>
+            <Reference ReferenceType="HasTypeDefinition">i=15318</Reference>
+            <Reference IsForward="false" ReferenceType="HasComponent">ns=1;i=1003</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6087</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable DataType="EUInformation" BrowseName="EngineeringUnits" NodeId="ns=1;i=6087" ParentNodeId="ns=1;i=6005">
+        <DisplayName>EngineeringUnits</DisplayName>
+        <References>
+            <Reference ReferenceType="HasModellingRule">i=78</Reference>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=6005</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable DataType="Double" BrowseName="1:PumpingFrequency" NodeId="ns=1;i=6003" ParentNodeId="ns=1;i=1003">
+        <DisplayName>PumpingFrequency</DisplayName>
+        <Description>Provides the actual pumping frequency of a pump, typically provided in strokes per seconds. This Variable may be provided instead of the VolumeFlowRate, or in addition to the VolumeFlowRate.</Description>
+        <References>
+            <Reference ReferenceType="HasModellingRule">i=80</Reference>
+            <Reference ReferenceType="HasTypeDefinition">i=15318</Reference>
+            <Reference IsForward="false" ReferenceType="HasComponent">ns=1;i=1003</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6088</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable DataType="EUInformation" BrowseName="EngineeringUnits" NodeId="ns=1;i=6088" ParentNodeId="ns=1;i=6003">
+        <DisplayName>EngineeringUnits</DisplayName>
+        <References>
+            <Reference ReferenceType="HasModellingRule">i=78</Reference>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=6003</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable DataType="Double" BrowseName="1:VolumeFlowRate" NodeId="ns=1;i=6001" ParentNodeId="ns=1;i=1003">
+        <DisplayName>VolumeFlowRate</DisplayName>
+        <Description>Provides the actual volume flow rate of the pump.</Description>
+        <References>
+            <Reference ReferenceType="HasModellingRule">i=80</Reference>
+            <Reference ReferenceType="HasTypeDefinition">i=15318</Reference>
+            <Reference IsForward="false" ReferenceType="HasComponent">ns=1;i=1003</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6089</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable DataType="EUInformation" BrowseName="EngineeringUnits" NodeId="ns=1;i=6089" ParentNodeId="ns=1;i=6001">
+        <DisplayName>EngineeringUnits</DisplayName>
+        <References>
+            <Reference ReferenceType="HasModellingRule">i=78</Reference>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=6001</Reference>
+        </References>
+    </UAVariable>
+    <UAObjectType BrowseName="1:IMachineryWindingType" IsAbstract="true" NodeId="ns=1;i=1017">
+        <DisplayName>IMachineryWindingType</DisplayName>
+        <Category>Machinery Components Winder AxialOffset</Category>
+        <Category>Machinery Components Winder CoilIdentifier</Category>
+        <Category>Machinery Components Winder CoilInnerDiameter</Category>
+        <Category>Machinery Components Winder CoilOuterDiameter</Category>
+        <Category>Machinery Components Winder CoilingEndTime</Category>
+        <Category>Machinery Components Winder CoilingStartTime</Category>
+        <Category>Machinery Components Winder CoreIdentifier</Category>
+        <Category>Machinery Components Winder CoreInnerDiameter</Category>
+        <Category>Machinery Components Winder CurrentEdgeAlignmentAccuracy</Category>
+        <Category>Machinery Components Winder EstimatedCoilingEndTime</Category>
+        <Category>Machinery Components Winder JobOrderIDs</Category>
+        <Category>Machinery Components Winder MaterialLengthOnCoil</Category>
+        <Category>Machinery Components Winder MaterialLengthUncoiled</Category>
+        <Category>Machinery Components Winder MaterialSpeed</Category>
+        <Category>Machinery Components Winder MaterialTension</Category>
+        <Category>Machinery Components Winder MaterialThickness</Category>
+        <Category>Machinery Components Winder MaterialWidth</Category>
+        <Category>Machinery Components Winder PlannedEdgeAlignmentOscillation</Category>
+        <Category>Machinery Components Winder TargetMaterialLengthOnCoil</Category>
+        <Category>Machinery Components Winder TargetMaterialLengthUncoiled</Category>
+        <Category>Machinery Components Winder WindingShaftIdentifier</Category>
+        <Documentation>https://reference.opcfoundation.org/specs/OPC-40001-5/13.7</Documentation>
+        <References>
+            <Reference IsForward="false" ReferenceType="HasSubtype">i=17602</Reference>
+            <Reference ReferenceType="HasComponent">ns=1;i=6048</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6040</Reference>
+            <Reference ReferenceType="HasComponent">ns=1;i=6042</Reference>
+            <Reference ReferenceType="HasComponent">ns=1;i=6041</Reference>
+            <Reference ReferenceType="HasComponent">ns=1;i=6034</Reference>
+            <Reference ReferenceType="HasComponent">ns=1;i=6033</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6039</Reference>
+            <Reference ReferenceType="HasComponent">ns=1;i=6035</Reference>
+            <Reference ReferenceType="HasComponent">ns=1;i=6045</Reference>
+            <Reference ReferenceType="HasComponent">ns=1;i=6043</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6046</Reference>
+            <Reference ReferenceType="HasComponent">ns=1;i=6029</Reference>
+            <Reference ReferenceType="HasComponent">ns=1;i=6030</Reference>
+            <Reference ReferenceType="HasComponent">ns=1;i=6038</Reference>
+            <Reference ReferenceType="HasComponent">ns=1;i=6028</Reference>
+            <Reference ReferenceType="HasComponent">ns=1;i=6037</Reference>
+            <Reference ReferenceType="HasComponent">ns=1;i=6036</Reference>
+            <Reference ReferenceType="HasComponent">ns=1;i=6047</Reference>
+            <Reference ReferenceType="HasComponent">ns=1;i=6031</Reference>
+            <Reference ReferenceType="HasComponent">ns=1;i=6032</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6044</Reference>
+        </References>
+    </UAObjectType>
+    <UAVariable AccessLevel="3" DataType="Number" BrowseName="1:AxialOffset" NodeId="ns=1;i=6048" ParentNodeId="ns=1;i=1017">
+        <DisplayName>AxialOffset</DisplayName>
+        <Description>Indicates the displacement of the coil relative to an application-specific reference point.</Description>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=15318</Reference>
+            <Reference ReferenceType="HasModellingRule">i=80</Reference>
+            <Reference IsForward="false" ReferenceType="HasComponent">ns=1;i=1017</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6112</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable DataType="EUInformation" BrowseName="EngineeringUnits" NodeId="ns=1;i=6112" ParentNodeId="ns=1;i=6048">
+        <DisplayName>EngineeringUnits</DisplayName>
+        <References>
+            <Reference ReferenceType="HasModellingRule">i=78</Reference>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=6048</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable AccessLevel="3" DataType="String" BrowseName="1:CoilIdentifier" NodeId="ns=1;i=6040" ParentNodeId="ns=1;i=1017">
+        <DisplayName>CoilIdentifier</DisplayName>
+        <Description>Specifies the identifier of the currently installed coil. A change in the CoilIdentifier indicates that the coil has been replaced. If no coil is present in the winder, the value shall be null or an empty string.</Description>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference ReferenceType="HasModellingRule">i=80</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=1017</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable AccessLevel="3" DataType="UtcTime" BrowseName="1:CoilingEndTime" NodeId="ns=1;i=6042" ParentNodeId="ns=1;i=1017">
+        <DisplayName>CoilingEndTime</DisplayName>
+        <Description>Indicates the time when the coil has finished being created or finished being used. If a CoilIdentifier is provided and subsequently changes, the CoilingEndTime shall be reset. While the coil is in use, the CoilingEndTime shall be null.</Description>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=63</Reference>
+            <Reference ReferenceType="HasModellingRule">i=80</Reference>
+            <Reference IsForward="false" ReferenceType="HasComponent">ns=1;i=1017</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable AccessLevel="3" DataType="UtcTime" BrowseName="1:CoilingStartTime" NodeId="ns=1;i=6041" ParentNodeId="ns=1;i=1017">
+        <DisplayName>CoilingStartTime</DisplayName>
+        <Description>Indicates the timestamp when coil formation began or when the coil started being used. If a CoilIdentifier is provided and subsequently changes, the CoilingStartTime shall be reset.</Description>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=63</Reference>
+            <Reference ReferenceType="HasModellingRule">i=80</Reference>
+            <Reference IsForward="false" ReferenceType="HasComponent">ns=1;i=1017</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable AccessLevel="3" DataType="Number" BrowseName="1:CoilInnerDiameter" NodeId="ns=1;i=6034" ParentNodeId="ns=1;i=1017">
+        <DisplayName>CoilInnerDiameter</DisplayName>
+        <Description>Indicates the current inner diameter of the coil. It is identical to the core outer parameter.</Description>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=15318</Reference>
+            <Reference ReferenceType="HasModellingRule">i=80</Reference>
+            <Reference IsForward="false" ReferenceType="HasComponent">ns=1;i=1017</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6105</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable DataType="EUInformation" BrowseName="EngineeringUnits" NodeId="ns=1;i=6105" ParentNodeId="ns=1;i=6034">
+        <DisplayName>EngineeringUnits</DisplayName>
+        <References>
+            <Reference ReferenceType="HasModellingRule">i=78</Reference>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=6034</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable AccessLevel="3" DataType="Number" BrowseName="1:CoilOuterDiameter" NodeId="ns=1;i=6033" ParentNodeId="ns=1;i=1017">
+        <DisplayName>CoilOuterDiameter</DisplayName>
+        <Description>Indicates the current outer diameter of the coil.</Description>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=15318</Reference>
+            <Reference ReferenceType="HasModellingRule">i=80</Reference>
+            <Reference IsForward="false" ReferenceType="HasComponent">ns=1;i=1017</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6104</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable DataType="EUInformation" BrowseName="EngineeringUnits" NodeId="ns=1;i=6104" ParentNodeId="ns=1;i=6033">
+        <DisplayName>EngineeringUnits</DisplayName>
+        <References>
+            <Reference ReferenceType="HasModellingRule">i=78</Reference>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=6033</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable AccessLevel="3" DataType="String" BrowseName="1:CoreIdentifier" NodeId="ns=1;i=6039" ParentNodeId="ns=1;i=1017">
+        <DisplayName>CoreIdentifier</DisplayName>
+        <Description>Specifies the identifier of the currently installed core. A change in the CoreIdentifier indicates that the core has been replaced. If no core is present in the winder, the value shall be null or an empty string.</Description>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference ReferenceType="HasModellingRule">i=80</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=1017</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable AccessLevel="3" DataType="Number" BrowseName="1:CoreInnerDiameter" NodeId="ns=1;i=6035" ParentNodeId="ns=1;i=1017">
+        <DisplayName>CoreInnerDiameter</DisplayName>
+        <Description>Indicates the inner diameter of the currently used core.</Description>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=15318</Reference>
+            <Reference ReferenceType="HasModellingRule">i=80</Reference>
+            <Reference IsForward="false" ReferenceType="HasComponent">ns=1;i=1017</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6106</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable DataType="EUInformation" BrowseName="EngineeringUnits" NodeId="ns=1;i=6106" ParentNodeId="ns=1;i=6035">
+        <DisplayName>EngineeringUnits</DisplayName>
+        <References>
+            <Reference ReferenceType="HasModellingRule">i=78</Reference>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=6035</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable AccessLevel="3" DataType="Number" BrowseName="1:CurrentEdgeAlignmentAccuracy" NodeId="ns=1;i=6045" ParentNodeId="ns=1;i=1017">
+        <DisplayName>CurrentEdgeAlignmentAccuracy</DisplayName>
+        <Description>Indicates the straightness and alignment of the coil edges. It represents the instantaneous lateral deviation of the material edge from its target position during winding or unwinding, reflecting real-time edge alignment performance. The value is typically expressed in millimetres (mm) or inches.</Description>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=15318</Reference>
+            <Reference ReferenceType="HasModellingRule">i=80</Reference>
+            <Reference IsForward="false" ReferenceType="HasComponent">ns=1;i=1017</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6110</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable DataType="EUInformation" BrowseName="EngineeringUnits" NodeId="ns=1;i=6110" ParentNodeId="ns=1;i=6045">
+        <DisplayName>EngineeringUnits</DisplayName>
+        <References>
+            <Reference ReferenceType="HasModellingRule">i=78</Reference>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=6045</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable AccessLevel="3" DataType="UtcTime" BrowseName="1:EstimatedCoilingEndTime" NodeId="ns=1;i=6043" ParentNodeId="ns=1;i=1017">
+        <DisplayName>EstimatedCoilingEndTime</DisplayName>
+        <Description>Provides the calculated time at which the winding or unwinding of the coil is expected to finish. This value may change over time if the estimated completion time is updated, for example, due to an unplanned stop.</Description>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=63</Reference>
+            <Reference ReferenceType="HasModellingRule">i=80</Reference>
+            <Reference IsForward="false" ReferenceType="HasComponent">ns=1;i=1017</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable AccessLevel="3" DataType="String" ArrayDimensions="0" ValueRank="1" BrowseName="1:JobOrderIDs" NodeId="ns=1;i=6046" ParentNodeId="ns=1;i=1017">
+        <DisplayName>JobOrderIDs</DisplayName>
+        <Description>Specifies the job orders associated with the coil, either being produced or consumed during the job execution. When used in conjunction with the job management defined in OPC 40001-3, the values shall match the JobOrderIDs used in the job management system. The Variable is an array of strings to accommodate multiple job orders for a single coil. If no job orders are assigned to the coil, the array shall be empty.</Description>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference ReferenceType="HasModellingRule">i=80</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=1017</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable AccessLevel="3" DataType="Number" BrowseName="1:MaterialLengthOnCoil" NodeId="ns=1;i=6029" ParentNodeId="ns=1;i=1017">
+        <DisplayName>MaterialLengthOnCoil</DisplayName>
+        <Description>Represents the current length of material on the coil. When the coil is being wound, the value starts at 0 and increases as material is added. When the coil is being unwound, the variable may be omitted. Alternatively, if the initial material length on the coil is known, this value represents the starting length, and the length of material unwound is subtracted accordingly.</Description>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=15318</Reference>
+            <Reference ReferenceType="HasModellingRule">i=80</Reference>
+            <Reference IsForward="false" ReferenceType="HasComponent">ns=1;i=1017</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6100</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable DataType="EUInformation" BrowseName="EngineeringUnits" NodeId="ns=1;i=6100" ParentNodeId="ns=1;i=6029">
+        <DisplayName>EngineeringUnits</DisplayName>
+        <References>
+            <Reference ReferenceType="HasModellingRule">i=78</Reference>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=6029</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable AccessLevel="3" DataType="Number" BrowseName="1:MaterialLengthUncoiled" NodeId="ns=1;i=6030" ParentNodeId="ns=1;i=1017">
+        <DisplayName>MaterialLengthUncoiled</DisplayName>
+        <Description>Shall be provided only when the coil is being unwound and indicates the length of material already removed from the coil. When the coil is exchanged, the Variable shall be reset to zero.</Description>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=15318</Reference>
+            <Reference ReferenceType="HasModellingRule">i=80</Reference>
+            <Reference IsForward="false" ReferenceType="HasComponent">ns=1;i=1017</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6101</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable DataType="EUInformation" BrowseName="EngineeringUnits" NodeId="ns=1;i=6101" ParentNodeId="ns=1;i=6030">
+        <DisplayName>EngineeringUnits</DisplayName>
+        <References>
+            <Reference ReferenceType="HasModellingRule">i=78</Reference>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=6030</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable AccessLevel="3" DataType="Number" BrowseName="1:MaterialSpeed" NodeId="ns=1;i=6038" ParentNodeId="ns=1;i=1017">
+        <DisplayName>MaterialSpeed</DisplayName>
+        <Description>Represents the instantaneous speed of the material being added to or removed from the coil, measured at or near the coil. For winders capable of both winding and unwinding, a negative value indicates unwinding. For winders that can only unwind, the value may be either positive or negative.</Description>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=15318</Reference>
+            <Reference ReferenceType="HasModellingRule">i=80</Reference>
+            <Reference IsForward="false" ReferenceType="HasComponent">ns=1;i=1017</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6109</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable DataType="EUInformation" BrowseName="EngineeringUnits" NodeId="ns=1;i=6109" ParentNodeId="ns=1;i=6038">
+        <DisplayName>EngineeringUnits</DisplayName>
+        <References>
+            <Reference ReferenceType="HasModellingRule">i=78</Reference>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=6038</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable AccessLevel="3" DataType="Number" BrowseName="1:MaterialTension" NodeId="ns=1;i=6028" ParentNodeId="ns=1;i=1017">
+        <DisplayName>MaterialTension</DisplayName>
+        <Description>Indicates the current tension of the material being added to or removed from the coil, measured at or near the coil.</Description>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=15318</Reference>
+            <Reference ReferenceType="HasModellingRule">i=80</Reference>
+            <Reference IsForward="false" ReferenceType="HasComponent">ns=1;i=1017</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6099</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable DataType="EUInformation" BrowseName="EngineeringUnits" NodeId="ns=1;i=6099" ParentNodeId="ns=1;i=6028">
+        <DisplayName>EngineeringUnits</DisplayName>
+        <References>
+            <Reference ReferenceType="HasModellingRule">i=78</Reference>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=6028</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable AccessLevel="3" DataType="Number" BrowseName="1:MaterialThickness" NodeId="ns=1;i=6037" ParentNodeId="ns=1;i=1017">
+        <DisplayName>MaterialThickness</DisplayName>
+        <Description>Indicates the current thickness of the material added to or removed from the coil measured at or near the coil.</Description>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=15318</Reference>
+            <Reference ReferenceType="HasModellingRule">i=80</Reference>
+            <Reference IsForward="false" ReferenceType="HasComponent">ns=1;i=1017</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6108</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable DataType="EUInformation" BrowseName="EngineeringUnits" NodeId="ns=1;i=6108" ParentNodeId="ns=1;i=6037">
+        <DisplayName>EngineeringUnits</DisplayName>
+        <References>
+            <Reference ReferenceType="HasModellingRule">i=78</Reference>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=6037</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable AccessLevel="3" DataType="Number" BrowseName="1:MaterialWidth" NodeId="ns=1;i=6036" ParentNodeId="ns=1;i=1017">
+        <DisplayName>MaterialWidth</DisplayName>
+        <Description>Indicates the current width of the material added to or removed from the coil, measured at or near the coil.</Description>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=15318</Reference>
+            <Reference ReferenceType="HasModellingRule">i=80</Reference>
+            <Reference IsForward="false" ReferenceType="HasComponent">ns=1;i=1017</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6107</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable DataType="EUInformation" BrowseName="EngineeringUnits" NodeId="ns=1;i=6107" ParentNodeId="ns=1;i=6036">
+        <DisplayName>EngineeringUnits</DisplayName>
+        <References>
+            <Reference ReferenceType="HasModellingRule">i=78</Reference>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=6036</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable AccessLevel="3" DataType="Number" BrowseName="1:PlannedEdgeAlignmentOscillation" NodeId="ns=1;i=6047" ParentNodeId="ns=1;i=1017">
+        <DisplayName>PlannedEdgeAlignmentOscillation</DisplayName>
+        <Description>Indicates the intended or target variation of a coil's material edge around its target position during winding or unwinding. The value is typically expressed in millimetres (mm) or inches.</Description>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=15318</Reference>
+            <Reference ReferenceType="HasModellingRule">i=80</Reference>
+            <Reference IsForward="false" ReferenceType="HasComponent">ns=1;i=1017</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6111</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable DataType="EUInformation" BrowseName="EngineeringUnits" NodeId="ns=1;i=6111" ParentNodeId="ns=1;i=6047">
+        <DisplayName>EngineeringUnits</DisplayName>
+        <References>
+            <Reference ReferenceType="HasModellingRule">i=78</Reference>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=6047</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable AccessLevel="3" DataType="Number" BrowseName="1:TargetMaterialLengthOnCoil" NodeId="ns=1;i=6031" ParentNodeId="ns=1;i=1017">
+        <DisplayName>TargetMaterialLengthOnCoil</DisplayName>
+        <Description>Indicates the planned length of material on the coil when winding is complete. When the coil is being unwound, this Variable may be omitted. Alternatively, if the initial material length on the coil is known, the variable shall represent the starting length minus the planned length of material to be unwound.</Description>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=15318</Reference>
+            <Reference ReferenceType="HasModellingRule">i=80</Reference>
+            <Reference IsForward="false" ReferenceType="HasComponent">ns=1;i=1017</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6102</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable DataType="EUInformation" BrowseName="EngineeringUnits" NodeId="ns=1;i=6102" ParentNodeId="ns=1;i=6031">
+        <DisplayName>EngineeringUnits</DisplayName>
+        <References>
+            <Reference ReferenceType="HasModellingRule">i=78</Reference>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=6031</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable AccessLevel="3" DataType="Number" BrowseName="1:TargetMaterialLengthUncoiled" NodeId="ns=1;i=6032" ParentNodeId="ns=1;i=1017">
+        <DisplayName>TargetMaterialLengthUncoiled</DisplayName>
+        <Description>Shall be provided only when the coil is being unwound and indicates the planned length of material to be unwound.</Description>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=15318</Reference>
+            <Reference ReferenceType="HasModellingRule">i=80</Reference>
+            <Reference IsForward="false" ReferenceType="HasComponent">ns=1;i=1017</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6103</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable DataType="EUInformation" BrowseName="EngineeringUnits" NodeId="ns=1;i=6103" ParentNodeId="ns=1;i=6032">
+        <DisplayName>EngineeringUnits</DisplayName>
+        <References>
+            <Reference ReferenceType="HasModellingRule">i=78</Reference>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=6032</Reference>
+        </References>
+    </UAVariable>
+    <UAVariable AccessLevel="3" DataType="String" BrowseName="1:WindingShaftIdentifier" NodeId="ns=1;i=6044" ParentNodeId="ns=1;i=1017">
+        <DisplayName>WindingShaftIdentifier</DisplayName>
+        <Description>Specifies the winding shaft. Providing this identifier is particularly useful for winders with multiple shafts.</Description>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference ReferenceType="HasModellingRule">i=80</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=1017</Reference>
+        </References>
+    </UAVariable>
+    <UAObject BrowseName="1:http://opcfoundation.org/UA/Machinery/Components/" NodeId="ns=1;i=5001" SymbolicName="http___opcfoundation_org_UA_Machinery_Components_">
+        <DisplayName>http://opcfoundation.org/UA/Machinery/Components/</DisplayName>
+        <Documentation>https://reference.opcfoundation.org/specs/OPC-40001-5/15.1</Documentation>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=11616</Reference>
+            <Reference IsForward="false" ReferenceType="HasComponent">i=11715</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6129</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6139</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6130</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6131</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6132</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6133</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6134</Reference>
+            <Reference ReferenceType="HasProperty">ns=1;i=6135</Reference>
+        </References>
+    </UAObject>
+    <UAVariable DataType="Boolean" BrowseName="IsNamespaceSubset" NodeId="ns=1;i=6129" ParentNodeId="ns=1;i=5001">
+        <DisplayName>IsNamespaceSubset</DisplayName>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=5001</Reference>
+        </References>
+        <Value>
+            <uax:Boolean>false</uax:Boolean>
+        </Value>
+    </UAVariable>
+    <UAVariable DataType="SemanticVersionString" BrowseName="ModelVersion" NodeId="ns=1;i=6139" ParentNodeId="ns=1;i=5001">
+        <DisplayName>ModelVersion</DisplayName>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=5001</Reference>
+        </References>
+        <Value>
+            <uax:String>1.0.0</uax:String>
+        </Value>
+    </UAVariable>
+    <UAVariable DataType="DateTime" BrowseName="NamespacePublicationDate" NodeId="ns=1;i=6130" ParentNodeId="ns=1;i=5001">
+        <DisplayName>NamespacePublicationDate</DisplayName>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=5001</Reference>
+        </References>
+        <Value>
+            <uax:DateTime>2027-02-01T00:00:00Z</uax:DateTime>
+        </Value>
+    </UAVariable>
+    <UAVariable DataType="String" BrowseName="NamespaceUri" NodeId="ns=1;i=6131" ParentNodeId="ns=1;i=5001">
+        <DisplayName>NamespaceUri</DisplayName>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=5001</Reference>
+        </References>
+        <Value>
+            <uax:String>http://opcfoundation.org/UA/Machinery/Components/</uax:String>
+        </Value>
+    </UAVariable>
+    <UAVariable DataType="String" BrowseName="NamespaceVersion" NodeId="ns=1;i=6132" ParentNodeId="ns=1;i=5001">
+        <DisplayName>NamespaceVersion</DisplayName>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=5001</Reference>
+        </References>
+        <Value>
+            <uax:String>1.00.0</uax:String>
+        </Value>
+    </UAVariable>
+    <UAVariable DataType="IdType" ArrayDimensions="0" ValueRank="1" BrowseName="StaticNodeIdTypes" NodeId="ns=1;i=6133" ParentNodeId="ns=1;i=5001">
+        <DisplayName>StaticNodeIdTypes</DisplayName>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=5001</Reference>
+        </References>
+        <Value>
+            <uax:ListOfInt32>
+                <uax:Int32>0</uax:Int32>
+            </uax:ListOfInt32>
+        </Value>
+    </UAVariable>
+    <UAVariable DataType="NumericRange" ArrayDimensions="0" ValueRank="1" BrowseName="StaticNumericNodeIdRange" NodeId="ns=1;i=6134" ParentNodeId="ns=1;i=5001">
+        <DisplayName>StaticNumericNodeIdRange</DisplayName>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=5001</Reference>
+        </References>
+        <Value>
+            <uax:ListOfString/>
+        </Value>
+    </UAVariable>
+    <UAVariable DataType="String" BrowseName="StaticStringNodeIdPattern" NodeId="ns=1;i=6135" ParentNodeId="ns=1;i=5001">
+        <DisplayName>StaticStringNodeIdPattern</DisplayName>
+        <References>
+            <Reference ReferenceType="HasTypeDefinition">i=68</Reference>
+            <Reference IsForward="false" ReferenceType="HasProperty">ns=1;i=5001</Reference>
+        </References>
+        <Value>
+            <uax:String></uax:String>
+        </Value>
+    </UAVariable>
+</UANodeSet>
